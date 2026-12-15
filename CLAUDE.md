@@ -11,6 +11,7 @@ Public site at linealchampion.com, owned by Scayla Ventures Ltd. Static files on
 - Type: Sofia Sans Extra Condensed for names and headings, Sofia Sans for text. No slab or rounded faces.
 - The draggable belt, one plate style per era, torn gaps for vacancies. Plates and gaps both open a pop-up.
 - One weight class picker. Above it: "The Man who beat the Man." (Men) or "The Woman who beat the Woman." (Women), then "Pick your weight class:"; Men and Women side by side. The picker and its line are centred in the header gap, or on the page when the picker has its own row. The chosen class is centred in the picker box (the open list stays left-aligned). The picker is only slightly wider than the longest class name (Junior Featherweight) and the menu opens above it.
+- Next title fights: gold band with a belt strap running edge to edge and the countdown inside the plate. One slide per fight. Arrows and the "1 of 2" counter show only when there is more than one; a single fight has no carousel.
 - No fighter photos or likenesses.
 - New features should look like part of the design, not bolted on.
 

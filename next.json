@@ -1,6 +1,3 @@
-{
-"checked":"2026-12-15",
-"fights":[
-{"date":"2027-01-09","venue":"Coliseo de Puerto Rico","title":"Two lineal titles are on the line in San Juan","text":["Amanda Serrano, lineal featherweight champion, meets Skye Falzon in her announced farewell fight. On the same card, minimumweight champion Oscar Collazo faces Joey Canoy.","If Serrano wins and retires, her line ends with her and the title falls vacant."]}
-]
-}
+{"checked":"2026-12-15","fights":[
+{"date":"2027-01-09","venue":"Coliseo de Puerto Rico, San Juan","d":"wfw","red":"Amanda Serrano","blue":"Skye Falzon","note":"Serrano has said this is her farewell. If she wins and retires, her line ends with her and the title falls vacant."},
+{"date":"2027-01-09","venue":"Coliseo de Puerto Rico, San Juan","d":"mmw","red":"Oscar Collazo","blue":"Joey Canoy","note":"On the same card, in front of a home crowd. If Canoy wins, he is the new lineal champion."}]}
