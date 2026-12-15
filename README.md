@@ -1,6 +1,6 @@
 # Lineal Champion
 
-linealchampion.com. Owned by Conn LLC.
+linealchampion.com. Owned by Scayla Ventures Ltd.
 
 The site is static. A commit to `main` is the deploy; there is no other publish step.
 

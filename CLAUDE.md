@@ -1,6 +1,6 @@
 # Lineal Champion: handover
 
-Public site at linealchampion.com, owned by Conn LLC. Static files on GitHub Pages; a commit to `main` is the deploy. This repository is public, so keep anything private out of it.
+Public site at linealchampion.com, owned by Scayla Ventures Ltd. Static files on GitHub Pages; a commit to `main` is the deploy. This repository is public, so keep anything private out of it.
 
 ## First job
 `index.html` grew through many quick design rounds and is hard to build on. Tidy it (split CSS and JS into their own files, name things properly, add browser tests) with no visible change. Compare screenshots before and after at 320, 360, 390, 520, 700, 820, 1320 and 1440 px, dark and light.
