@@ -108,17 +108,20 @@ button.torn{width:100%;border:0;background:none;cursor:pointer}.torn .mo{margin-
 .d5:hover{background:#2a2114}
 .d5 b{display:block;font:900 24px/1 var(--cond);text-transform:uppercase;color:#ffe9a3}.d5 small{font-size:13px;line-height:1.3;display:block}
 .mini{display:flex;gap:4px}.mini i{width:10px;height:26px;border-radius:2px;background:#4a3d28}.mini .ok{background:#e2b22c}.mini .ko{background:none;border:2px solid #8d784f}
-/* next: the countdown is the plate on a belt strap that runs edge to edge; one slide per fight */
-.next{background:#e2b22c;color:#0e0b09;padding-inline:0;overflow:hidden}
+/* next: a fight poster. Rays behind, a belt strap edge to edge, the countdown in the plate; one slide per fight */
+.next{--top:clamp(52px,8.4vw,116px);background:#e2b22c;color:#0e0b09;padding-inline:0;padding-block:clamp(26px,3vw,44px) clamp(34px,4vw,60px);overflow:hidden;position:relative;isolation:isolate;text-align:center}
+.next::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% var(--ray),#ffdf7a 0,#ffdf7a00 min(46vw,620px)),repeating-conic-gradient(from -3.75deg at 50% var(--ray),#d09c1c 0 7.5deg,#e2b22c 0 15deg)}
 .gut{padding-left:max(4.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.4vw,16px,env(safe-area-inset-right,0px))}
-.nh{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.nh h2{font-size:clamp(32px,5.6vw,64px)}
-.nc{display:flex;align-items:center;gap:10px;flex:none;font-weight:700;white-space:nowrap}
-.nc .rd,.nc .rd:hover{border-color:#0e0b09;color:#0e0b09}.nc .rd:hover:not(:disabled){background:#0e0b09;color:#e2b22c}.nc .rd:disabled{opacity:.35;cursor:default}
-.next :focus-visible{outline-color:#0e0b09}.strap :focus-visible{outline-color:#ffe9a3}
-.bouts{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(14px,2vw,24px)}
+.nh{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px)}.nh::before,.nh::after{content:"";height:3px;background:#0e0b09;flex:0 1 190px}
+.nh h2{flex:none;font:900 clamp(21px,2.5vw,32px)/1 var(--cond);white-space:nowrap}
+.nbox{position:relative}.next .rd{border-color:#e2b22c;background:#0e0b09;color:#ffe9a3}.next .rd:hover:not(:disabled){background:#e2b22c;color:#0e0b09}.next .rd:disabled{opacity:.3;cursor:default}
+.nc{font-weight:700}.nc .rd{position:absolute;z-index:2;top:calc(var(--top) + var(--p)*.535 - 22px)}#np{left:max(1.6vw,10px)}#nn{right:max(1.6vw,10px)}
+.next :focus-visible{outline-color:#0e0b09}:is(.strap,.nc) :focus-visible{outline-color:#ffe9a3}
+.next{--ray:45%;--s:.6;--p:clamp(146px,23vw,290px)}
+.bouts{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .bouts::-webkit-scrollbar{display:none}
-.bout{--s:.6;--p:clamp(146px,23vw,290px);flex:0 0 100%;scroll-snap-align:center}
+.bout{flex:0 0 100%;scroll-snap-align:center}
+.bout>h3{height:var(--top);display:grid;place-items:center;font:900 clamp(34px,7vw,98px)/1 var(--cond);text-transform:uppercase;white-space:nowrap}.bout>h3.long{font-size:clamp(27px,6.2vw,88px)}
 .strap{height:calc(var(--p)*1.07);display:grid;align-items:center;background:linear-gradient(#a88a5a,#a88a5a) 0 calc(50% - var(--p)*(var(--s)/2 - .05))/100% 2px no-repeat,linear-gradient(#a88a5a,#a88a5a) 0 calc(50% + var(--p)*(var(--s)/2 - .05))/100% 2px no-repeat,linear-gradient(#2a2020,#120c0c) 0 50%/100% calc(var(--p)*var(--s)) no-repeat}
 .strap .in{display:grid;width:100%;grid-template-columns:minmax(0,1fr) var(--p) minmax(0,1fr);gap:clamp(8px,3vw,44px);align-items:center}
 .cor{border:0;background:none;padding:0;color:#f5efe3;font:700 clamp(17px,2.3vw,30px)/1 var(--cond);text-transform:uppercase;text-align:right;justify-self:end;max-width:100%}
@@ -127,12 +130,12 @@ button.torn{width:100%;border:0;background:none;cursor:pointer}.torn .mo{margin-
 .cor b{display:block;font-weight:900;font-size:clamp(29px,6.6vw,88px);line-height:.86}.cor.long b{font-size:clamp(23px,5.2vw,70px)}
 button.cor:hover b{color:#ffe9a3}
 .cd{position:relative;height:calc(var(--p)*1.0625);filter:drop-shadow(0 6px 10px #0006)}
-.cd svg{position:absolute;inset:0;width:100%;height:100%}
+.cd svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
 .cd text{font:800 17px var(--cond);letter-spacing:1.5px}
 .cd p{position:absolute;left:0;right:0;top:51.5%;transform:translateY(-50%);margin:0;text-align:center;font:800 calc(var(--p)*.09)/1 var(--cond);text-transform:uppercase;color:#80530c}
 .cd b{display:block;font-weight:900;font-size:calc(var(--p)*.38);line-height:.8;color:#16120e;margin-bottom:.05em}.cd .word{font-size:calc(var(--p)*.19);margin:0}
-.bi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(24px,5vw,72px);margin-top:clamp(18px,2.4vw,30px)}
-.bi h3{font:900 clamp(27px,3vw,40px)/.95 var(--cond);text-transform:uppercase}.bi p{margin-top:6px;max-width:56ch;font-weight:600}
+.bi{margin-top:clamp(12px,1.6vw,22px)}.bi h4{margin:0;font:900 clamp(33px,5.2vw,74px)/.95 var(--cond);text-transform:uppercase;text-wrap:balance}
+.bi p{margin:8px auto 0;max-width:54ch;font-weight:600;text-wrap:balance}.bi .at{font:800 clamp(21px,2.3vw,31px)/1.1 var(--cond);text-transform:uppercase;max-width:none}
 /* card */
 .card{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
 .card button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0}
@@ -205,7 +208,7 @@ dialog::backdrop{background:#0a0705d9}
 @media(max-width:820px){#nav{top:72px}.pk{flex:0 1 266px;min-width:0}}
 @media(max-width:750px){.top{flex-wrap:wrap}.pk{order:9;flex:0 0 100%}#pb1{width:266px;margin-inline:auto}.mw{margin-left:auto}#pl1{width:min(430px,calc(100vw - 2*max(4.4vw,16px)))}}
 @media(min-width:1321px){#nav button,#nav .m{display:none}}
-@media(max-width:800px){.d5{width:100%;margin-left:0;order:4}.line>li{grid-template-columns:1fr}.bi{grid-template-columns:1fr}.q .in,.two,footer .in{grid-template-columns:1fr}}
+@media(max-width:800px){.d5{width:100%;margin-left:0;order:4}.line>li{grid-template-columns:1fr}.q .in,.two,footer .in{grid-template-columns:1fr}}
 @media(max-width:620px){
 .hero{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
 .top .full img{height:62px}.mw button{padding:0 11px;font-size:14px}.card{grid-template-columns:1fr}
@@ -217,8 +220,9 @@ dialog::backdrop{background:#0a0705d9}
 .pl b{font-size:21px}.pl span,.pl i{font-size:11px}.now .pl b{font-size:37px}.now .pl span,.now .pl i{font-size:13px}
 .torn{font-size:17px;padding:0 20px}.torn::before,.torn::after{width:18px}.torn.end{font-size:21px}.it.never{width:max(186px,calc(100vw - 204px))}.never .torn{font-size:18px;padding:0 12px 0 28px}.wait{width:112px;height:124px;font-size:18px}
 .d5{width:100%;margin-left:0;order:4}.ctl p{order:-1}#pl1 .sn{display:inline}#pl1 .fn2{display:none}#pl1 b{white-space:nowrap}}
-@media(max-width:480px){.bout{--p:130px;--s:.74}}
-@media(max-width:350px){.bout{--p:112px;--s:.84}.nh{flex-wrap:wrap}.nc{margin-left:auto}.cor b{font-size:25px}.cor.long b{font-size:20px}.top{gap:8px}.top .full img{height:53px}}
+@media(max-width:820px){.nc{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}.nc .rd{position:static}}@media(min-width:821px){#nof{display:block;margin-top:14px}}
+@media(max-width:480px){.next{--ray:35%;--p:130px;--s:.74}}
+@media(max-width:350px){.next{--p:112px;--s:.84}.bi h4{font-size:30px}.bout>h3.long{font-size:25px}.cor b{font-size:25px}.cor.long b{font-size:20px}.top{gap:8px}.top .full img{height:53px}}
 @media(pointer:coarse){.belt{scroll-snap-type:x proximity}}
 @media(prefers-reduced-motion:no-preference){.belt{scroll-behavior:smooth}.seg svg{transition:transform .15s}}
 </style>
@@ -302,7 +306,7 @@ dialog::backdrop{background:#0a0705d9}
 <a class="d5" href="#quiz"><span class="mini" id="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b>The Daily Five</b><small id="d5t">Five questions, one try. Play today’s</small></span></a></div>
 </div></header>
 
-<section class="next band" id="nextfight" aria-labelledby="nt" hidden><div class="gut"><div class="in nh"><h2 id="nt"></h2><div class="nc" id="nc" hidden><button class="rd" id="np" aria-label="Previous fight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="nof" aria-live="polite"></span><button class="rd" id="nn" aria-label="Next fight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="bouts" id="nf"></div></section>
+<section class="next band" id="nextfight" aria-labelledby="nt" hidden><div class="gut nh"><h2 id="nt"></h2></div><div class="nbox"><div class="bouts" id="nf"></div><div class="nc" id="nc" hidden><button class="rd" id="np" aria-label="Previous fight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="nof" aria-live="polite"></span><button class="rd" id="nn" aria-label="Next fight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></section>
 
 <section class="band" id="champions"><div class="in"><h2 id="cardh">Who holds the line today</h2><p class="tally" id="tally"></p><ul class="card" id="card"></ul></div></section>
 
@@ -511,7 +515,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nav button'))menu(f
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw||!T[cur])return;rw=innerWidth;fit();go(1e9,true)});
 document.fonts&&document.fonts.ready.then(()=>T[cur]&&fit());document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>T[cur]&&fit());
 const corner=(name,role,link)=>{const n=split(name),t=link?'button':'div';return `<${t} class="cor${n[1].length>8?' long':''}"${link?` data-n="${esc(name)}"`:''}><small>${role}</small>${esc(n[0])}<b>${esc(n[1])}</b></${t}>`};
-const bout=(f,t0)=>{const n=Math.round((pd(f.date)-t0)/864e5),d=D(f.d);return `<article class="bout" aria-label="${esc(f.red)} against ${esc(f.blue)}"><div class="strap gut"><div class="in">${corner(f.red,f.vacant?'Contender':'Champion',!f.vacant)}<div class="cd"><svg viewBox="0 0 320 340" aria-hidden="true"><use href="#p6"/><rect x="104" y="300" width="112" height="28" rx="4" fill="#0e0b09" stroke="url(#au)" stroke-width="2"/><text x="160" y="320" text-anchor="middle" fill="#ffe9a3">TITLE FIGHT</text></svg><p>${n?`<b>${n}</b>${n==1?'day to go':'days to go'}`:'<b class="word">Tonight</b>'}</p></div>${corner(f.blue,f.vacant?'Contender':'Challenger')}</div></div><div class="gut"><div class="in bi"><div><h3>${pd(f.date).toLocaleDateString('en-CA',{weekday:'long'})} ${fmt(f.date)}</h3><p>${esc(f.venue)}</p></div><div><h3>${d[1]=='w'?'Women’s ':''}${d[2]}</h3><p>${esc(f.note)}</p></div></div></div></article>`};
+const bout=(f,t0)=>{const n=Math.round((pd(f.date)-t0)/864e5),d=D(f.d),c=(d[1]=='w'?'Women’s ':'')+d[2];return `<article class="bout" aria-label="${esc(f.red)} against ${esc(f.blue)}"><h3${c.length>20?' class="long"':''}>${c}</h3><div class="strap gut"><div class="in">${corner(f.red,f.vacant?'Contender':'Champion',!f.vacant)}<div class="cd"><svg viewBox="0 0 320 340" aria-hidden="true"><use href="#p6"/><rect x="104" y="300" width="112" height="28" rx="4" fill="#0e0b09" stroke="url(#au)" stroke-width="2"/><text x="160" y="320" text-anchor="middle" fill="#ffe9a3">TITLE FIGHT</text></svg><p>${n?`<b>${n}</b>${n==1?'day to go':'days to go'}`:'<b class="word">Tonight</b>'}</p></div>${corner(f.blue,f.vacant?'Contender':'Challenger')}</div></div><div class="gut bi"><h4>${pd(f.date).toLocaleDateString('en-CA',{weekday:'long'})} ${fmt(f.date)}</h4><p class="at">${esc(f.venue)}</p><p>${esc(f.note)}</p></div></article>`};
 const coming=o=>{$('chk').textContent=fmt(o.checked);const t0=new Date(NOWD.getFullYear(),NOWD.getMonth(),NOWD.getDate()),F=o.fights.filter(x=>pd(x.date)>=t0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),box=$('nf'),many=F.length>1;
  $('nextfight').hidden=!F.length;if(!F.length)return;$('nt').textContent=many?'Next lineal title fights':'Next lineal title fight';box.innerHTML=F.map(f=>bout(f,t0)).join('');$('nc').hidden=!many;if(!many)return;
  const at=()=>Math.round(box.scrollLeft/box.clientWidth),show=()=>{const i=at();$('nof').textContent=`${i+1} of ${F.length}`;$('np').disabled=!i;$('nn').disabled=i==F.length-1},go=i=>box.scrollTo({left:i*box.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
