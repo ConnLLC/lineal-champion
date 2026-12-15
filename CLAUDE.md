@@ -1,0 +1,37 @@
+# Lineal Champion: handover
+
+Public site at linealchampion.com, owned by Conn LLC. Static files on GitHub Pages; a commit to `main` is the deploy. This repository is public, so keep anything private out of it.
+
+## First job
+`index.html` grew through many quick design rounds and is hard to build on. Tidy it (split CSS and JS into their own files, name things properly, add browser tests) with no visible change. Compare screenshots before and after at 320, 360, 390, 520, 700, 820, 1320 and 1440 px, dark and light.
+
+## Locked design decisions
+- Logo: the LINEAL CHAMPION lettering only (`text-dark.png`, `text-light.png`), with a small TM above the last L. No chain, belts, compact version or redrawn lettering.
+- "The Vault": black ground, gold accents, ivory light mode. Dark is the default.
+- Type: Sofia Sans Extra Condensed for names and headings, Sofia Sans for text. No slab or rounded faces.
+- The draggable belt, one plate style per era, torn gaps for vacancies. Plates and gaps both open a pop-up.
+- One weight class picker with "Pick your weight class" above it; Men and Women side by side. The picker stays compact on narrow screens and the menu opens above it.
+- No fighter photos or likenesses.
+- New features should look like part of the design, not bolted on.
+
+## Rules of the line
+The public version is on the page under "How the line is kept". In short: titles change hands in the ring; leaving opens a dated break; the two best available close one; a bad decision still counts; a women's line starts, and restarts after a break, when one woman holds all four major belts. Where record-keepers split, the page says so. Judgment calls go to the owner.
+
+## Data
+See README.md for the files. Run `node tools/check.js .` and `node tools/daily.js . check` after any change; both must report zero problems. Never change today's or past Daily Five days.
+
+## Records updates
+A scheduled weekly check drafts changes as a pull request. Nothing is merged until the owner says yes. Do not merge a records pull request on your own.
+
+## Writing
+Canadian spelling, capital B in Boxing, short plain sentences. No private health matters, pregnancy or addiction. Use our own words, never a source's.
+
+## To do
+1. Tidy the code (above).
+2. Compare all written notes (about 870 passages) with the main sources and reword anything too close. Only eight have been spot-checked. Needed before sponsorship or licensing.
+3. A page per weight class with its own address, title and share image.
+4. A share image for the home page and a browser-tab icon.
+5. If the Daily Five ever carries a prize or sponsor, move the answers off the page; they are readable in `daily.json` today.
+6. Independent check of fight results: about 190 of 617 men's reigns have been compared with BoxRec.
+
+Boxing World is a separate site and belongs in its own repository.
