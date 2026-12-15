@@ -88,6 +88,7 @@ h1.vac{font-size:clamp(60px,7.2vw,104px)}
 .e1 .pl{color:#1c2226}.e2 .pl{color:#f0d58f}.e3 .pl{color:#fff;top:47%}.e4 .pl{color:#fff}.e5 .pl{color:#efd896}
 .now .pl{color:#16120e;top:51%}.now .pl span{font-size:15px}.now .pl b{font-size:44px}.now .pl i{font-size:14px;color:#80530c}
 .torn{height:var(--h);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 28px;font:800 20px/1.02 var(--cond);text-transform:uppercase;color:var(--torn)}
+button.torn{width:100%;border:0;background:none;cursor:pointer}.torn .mo{margin-top:7px;padding-bottom:1px;font:700 13px/1.2 "Sofia Sans",sans-serif;text-transform:none;border-bottom:1px solid currentColor}button.torn:hover{color:var(--hi)}
 .torn small{font:600 13px/1.25 "Sofia Sans",sans-serif;text-transform:none;margin-top:4px;color:var(--body)}
 .torn::before,.torn::after{content:"";position:absolute;top:0;width:22px;height:100%;background:#2b2020}
 .torn::before{left:-1px;clip-path:polygon(0 0,70% 0,30% 12%,100% 24%,40% 38%,85% 52%,25% 66%,95% 80%,50% 90%,80% 100%,0 100%)}
@@ -171,6 +172,7 @@ dialog::backdrop{background:#0a0705d9}
 .ph h2{font:900 clamp(36px,8vw,66px)/.86 var(--cond);flex:1}
 .ph button{border:1px solid #6b5a3c;background:none;color:#f5efe3;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700}
 .pb{padding:20px 22px 26px}.pb h3{font:900 28px/1 var(--cond);margin-top:22px;text-transform:uppercase;color:var(--text)}.pb h3:first-child{margin-top:0}
+.pb .bl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:10px 0 0}.pb .bl dt{color:var(--soft)}.pb .bl dd{margin:0;font-weight:700}.pb .bl .v{font-weight:400;color:var(--soft)}.pb .go1{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.pb p+p{margin-top:8px}
 .pb ol{padding-left:22px;margin-top:6px}
 @media(max-width:1120px){.ctl{flex-wrap:wrap}.ctl p{order:5;width:100%;margin-left:0}}
 @media(max-width:1320px){
@@ -340,9 +342,9 @@ function hero(){
  $('pb2').textContent=d[2];
  $('pl1').innerHTML=DIV.filter(x=>x[1]==d[1]).map(x=>{const q=last(x[0]);return `<button role="option" data-d="${x[0]}" aria-selected="${x[0]==cur}" class="${q.brk?'no':''}"><b>${x[2]}<small>${lb(x[0])}</small></b><em>${x[3]?'Never formed':q.brk?'Vacant':`<span class="fn2">${esc(q.name)}</span><span class="sn">${esc(split(q.name)[1])}</span>`}</em></button>`}).join('');
  const pad=(no,tk)=>`<div class="it pad${no?' no':''}"><div class="bay"><div class="seg"></div></div><div class="tick${tk?' hot':''}">${tk||''}</div></div>`;
- $('belt').innerHTML=d[3]?pad(0)+`<div class="it buckle" data-s><div class="bay"><div class="seg"><span class="wait">Awaiting<br>the first</span></div></div><div class="tick"></div></div><div class="it never"><div class="bay"><div class="torn end">The four belts have never met on one woman</div></div><div class="tick hot">Today</div></div>`
+ $('belt').innerHTML=d[3]?pad(0)+`<div class="it buckle" data-s><div class="bay"><div class="seg"><span class="wait">Awaiting<br>the first</span></div></div><div class="tick"></div></div><div class="it never"><div class="bay"><button class="torn end" data-g="0">The four belts have never met on one woman<span class="mo">Details</span></button></div><div class="tick hot">Today</div></div>`
  :pad(t[0].brk)+t.map((x,i)=>{const e=i==t.length-1,a=x.from.slice(0,4);
-  if(x.brk){const m=x.from.split('-')[1];return `<div class="it gap${e?' last':''}" data-s><div class="bay"><div class="torn${e?' end':''}${i?'':' start'}">${!i?`Never one<br>holder<br>${yrs(x)}`:e?`Vacant since<br>${m?MON[m-1].slice(0,3)+' ':''}${a}<small>Waiting for the two best to meet</small>`:'Vacant<br>'+yrs(x)}</div></div><div class="tick">${a}</div></div>`}
+  if(x.brk){const m=x.from.split('-')[1];return `<div class="it gap${e?' last':''}" data-s><div class="bay"><button class="torn${e?' end':''}${i?'':' start'}" data-g="${i}">${!i?`Never one<br>holder<br>${yrs(x)}`:e?`Vacant since<br>${m?MON[m-1].slice(0,3)+' ':''}${a}`:'Vacant<br>'+yrs(x)}<span class="mo">Details</span></button></div><div class="tick">${a}</div></div>`}
   const n=split(x.name),c=!x.to,k=c?6:era(x),fn=x.name.slice(0,x.name.lastIndexOf(n[1])).trim();
   return `<div class="it ${c?'now':'e'+k}" data-s><div class="bay"><div class="seg"><button data-n="${esc(x.name)}" aria-label="${esc(x.name)}, ${yrs(x)}"><svg aria-hidden="true"><use href="#p${k}"/></svg><span class="pl" data-e="${k}" data-f="${esc(fn)}" data-s="${esc(n[0])}"><span></span><b>${esc(n[1])}</b><i>${c?'Since '+a:yrs(x)}</i></span></button></div></div><div class="tick${c?' hot':''}">${a}</div></div>`}).join('')+pad(l.brk,'Today');
  fit();
@@ -353,7 +355,7 @@ function hero(){
  $('facts').innerHTML=F.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
  for(const i of ['first','prev','nxt','now'])$(i).hidden=!!d[3];
  $('first').textContent='‹ Back to '+y1;const n=NOWD.getFullYear()-y1;
- $('hint').textContent=d[3]?'The first plate goes here.':`Drag the belt through ${n} ${n==1?'year':'years'}. Tap any plate for the fight that won it.`;
+ $('hint').textContent=d[3]?'The first plate goes here.':`Drag the belt through ${n} ${n==1?'year':'years'}. Tap a plate or a gap for the story.`;
  go(d[3]?0:1e9,true);
 }
 function segs(){return [...$('belt').querySelectorAll('.it[data-s]')]}
@@ -385,7 +387,18 @@ function profile(n){
   if(d[0]==cur){let j=i,c=[];while(t[j+1]&&!t[j+1].brk)c.push(t[++j]);
    if(c.length)h+=`<details><summary>${c.length} ${c.length==1?'title change':'title changes'} later</summary><ol>${c.map(y=>`<li>${esc(y.name)}, ${fmt(y.from)}</li>`).join('')}</ol><p class="say">${t[j+1]?'Then the line broke: '+esc(t[j+1].cause):'An unbroken line to today’s champion.'}</p></details>`}
  })}
- $('pn').textContent=n;$('pb').innerHTML=h;$('dlg').showModal();$('dlg').scrollTop=0;
+ $('pn').textContent=n;$('pb').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+// what happened in a vacancy
+function vacancy(i){
+ const t=T[cur],d=D(cur),x=t[i],p=t[i-1],n=t[i+1],w=d[1]=='w',who=r=>`<button class="go1" data-n="${esc(r.name)}">See ${esc(r.name)}’s record</button>`;
+ let h=`<h3>${w?'Women’s ':''}${d[2]}, ${x.to?yrs(x):p?'since '+fmt(x.from):'no champion yet'}</h3>`;
+ h+=`<p class="how">${!p?(x.to?'No woman held all four belts until '+fmt(x.to)+'.':'No woman has ever held all four belts at this weight.'):x.from==x.to?'It was filled the same day it opened.':x.to?'Nobody held the line for '+len(x)+'.':'Nobody has held the line for '+len(x)+'.'}</p>`;
+ h+=`<h3>${p?'How it opened':'Why there was no line'}</h3>${p?`<p class="how">${esc(p.name)} was the last champion. ${esc(lost(p,x))}</p>`:''}<p class="say">${esc(x.cause)}</p>${p?who(p):''}`;
+ if(n)h+=`<h3>How it was filled</h3><p class="how">${esc(n.name)}, ${fmt(n.from)}. ${esc(won(n))}.</p>${x.restored?`<p class="say">${esc(x.restored)}</p>`:''}${who(n)}`;
+ else{h+=`<h3>What would fill it</h3><p class="say">${w?'One woman holding all four major belts.':'The two best available meeting for the title.'}</p>`;
+  if(x.belts)h+=`<h3>Who holds the belts</h3><dl class="bl">${Object.entries(x.belts).map(([k,v])=>`<dt>${k}</dt><dd${v?'':' class="v"'}>${esc(v)||'Vacant'}</dd>`).join('')}</dl>${x.now?`<p class="say">${esc(x.now)}</p>`:''}<p class="say">Checked ${$('chk').textContent}.</p>`}
+ $('pn').textContent=p||x.to?'Vacant':'Never formed';$('pb').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
 }
 let daily=null,mode='daily';
 const KEY='lineal-five',load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return mem}},save=o=>{mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};let mem={};
@@ -458,7 +471,7 @@ $('belt').onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preve
 $('find').oninput=$('cont').onchange=line;$('ord').onclick=()=>{newest=!newest;$('ord').textContent=newest?'Show oldest first':'Show newest first';line()};
 $('more').onclick=()=>{const n=$('line').children.length;full=true;line();$('line').children[n]?.querySelector('.nm,h3')?.focus?.({preventScroll:true})};
 $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
-document.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),d=e.target.closest('[data-d]');if(n)profile(n.dataset.n);if(d)pick(d.dataset.d)});
+document.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),d=e.target.closest('[data-d]');const g=e.target.closest('[data-g]');if(g)vacancy(+g.dataset.g);if(n)profile(n.dataset.n);if(d)pick(d.dataset.d)});
 addEventListener('hashchange',route);
 const MK='lineal-mode',mode5=m=>{document.documentElement.toggleAttribute('data-mode',m=='light');if(m=='light')document.documentElement.dataset.mode='light';const t=m=='light'?'dark':'light';$('mode').setAttribute('aria-label','Switch to '+t+' mode');$('mode2').textContent=t[0].toUpperCase()+t.slice(1)+' mode'};
 let md='dark';try{md=localStorage.getItem(MK)||'dark'}catch{}mode5(md);
