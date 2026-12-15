@@ -10,7 +10,7 @@ Public site at linealchampion.com, owned by Conn LLC. Static files on GitHub Pag
 - "The Vault": black ground, gold accents, ivory light mode. Dark is the default.
 - Type: Sofia Sans Extra Condensed for names and headings, Sofia Sans for text. No slab or rounded faces.
 - The draggable belt, one plate style per era, torn gaps for vacancies. Plates and gaps both open a pop-up.
-- One weight class picker with "Pick your weight class" above it; Men and Women side by side. The picker and its line are centred in the header gap, or on the page when the picker has its own row. The picker is only slightly wider than the longest class name (Junior Featherweight) and the menu opens above it.
+- One weight class picker. Above it: "The man who beat the Man." (Men) or "The woman who beat the Woman!" (Women), then "Pick your weight class:"; Men and Women side by side. The picker and its line are centred in the header gap, or on the page when the picker has its own row. The picker is only slightly wider than the longest class name (Junior Featherweight) and the menu opens above it.
 - No fighter photos or likenesses.
 - New features should look like part of the design, not bolted on.
 
