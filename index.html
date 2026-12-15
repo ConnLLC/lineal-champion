@@ -30,7 +30,7 @@ h2{font:900 clamp(40px,5.6vw,64px)/.92 var(--cond);text-transform:uppercase;text
 /* hero */
 .hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-block:calc(env(safe-area-inset-top,0px) + 22px) 40px;overflow:hidden}
 .top{display:flex;align-items:center;gap:26px;position:relative;z-index:3}
-.logo{display:block;margin-right:auto}
+.logo{display:block;margin-right:auto;position:relative}.logo::after{content:"TM";position:absolute;left:94.2%;top:0;font:700 9px/1 "Sofia Sans",Arial,sans-serif;color:var(--ink);letter-spacing:0}footer .logo{align-self:center;justify-self:start}footer .logo::after{font-size:11px}
 .top .full img{width:auto;height:92px}
 .top{padding-bottom:16px;border-bottom:1px solid var(--line)}#nav{display:flex;gap:26px}
 #nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding-block:12px}
@@ -303,7 +303,7 @@ dialog::backdrop{background:#0a0705d9}
 <div><h3>The women’s line starts at undisputed</h3><p>In women’s Boxing the belts came first, so a line begins the first time one woman held all four. In three divisions that has never happened.</p></div>
 </div></div></section>
 
-<footer class="band"><div class="in"><a class="logo" href="#hw" aria-label="Lineal Champion, back to the top"><img class="d" src="text-dark.png" width="820" height="401" loading="lazy" alt="Lineal Champion"><img class="l" src="text-light.png" width="820" height="401" loading="lazy" alt="Lineal Champion"></a><div><p>Records checked to <span id="chk">15 December 2026</span>. Every men’s reign has been compared with the Cyber Boxing Zone and Barry Hugman lists, and the line also draws on The Ring, the Transnational Boxing Rankings Board, BoxRec and fight reports. They do not always agree. No list of lineal champions is official, including this one.</p><p>Found a mistake? <a href="mailto:records@linealchampion.com">records@linealchampion.com</a></p><p>The only things saved are your Daily Five streak and your light or dark choice, and they stay on your own device.</p><p>© 2026 Conn LLC. An independent register, not a sanctioning body.</p></div></div></footer>
+<footer class="band"><div class="in"><a class="logo" href="#hw" aria-label="Lineal Champion, back to the top"><img class="d" src="text-dark.png" width="820" height="401" loading="lazy" alt="Lineal Champion"><img class="l" src="text-light.png" width="820" height="401" loading="lazy" alt="Lineal Champion"></a><div><p>Our own register, built from public fight results and checked against other published records, including Cyber Boxing Zone, Barry Hugman, The Ring, the Transnational Boxing Rankings Board and BoxRec. We are not affiliated with or endorsed by any of them. Record-keepers do not always agree, and no list of lineal champions is official, including this one. Records checked to <span id="chk">15 December 2026</span>.</p><p>Found a mistake? <a href="mailto:records@linealchampion.com">records@linealchampion.com</a></p><p>The only things saved are your Daily Five streak and your light or dark choice, and they stay on your own device.</p><p>© 2026 Conn LLC. An independent register, not a sanctioning body.</p></div></div></footer>
 
 <dialog id="dlg" aria-labelledby="pn"><div class="ph"><h2 id="pn"></h2><button id="x">Close</button></div><div class="pb" id="pb"></div></dialog>
 
