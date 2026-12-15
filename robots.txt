@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /tools/
 Disallow: /CLAUDE.md
 Disallow: /README.md
+Sitemap: https://linealchampion.com/sitemap.xml

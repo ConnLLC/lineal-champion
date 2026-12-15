@@ -1,0 +1,22 @@
+// node art.js <site folder> <folder with @fontsource fonts>: draws the share images and icons. Needs Playwright.
+// They name the weight class, never the champion, so they only need redrawing if the design or the classes change.
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright'),dir=path.resolve(process.argv[2]||'.'),fonts=process.argv[3];
+const read=f=>fs.readFileSync(path.join(dir,f)),b64=p=>fs.readFileSync(p).toString('base64');
+const face=(fam,d,w)=>`@font-face{font-family:'${fam}';font-weight:${w};src:url(data:font/woff2;base64,${b64(`${fonts}/${d}/files/${d}-latin-${w}-normal.woff2`)})}`;
+const CSS=[700,800,900].map(w=>face('SC','sofia-sans-extra-condensed',w)).join('')+`*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#0e0b09;color:#f5efe3;font-family:SC;text-transform:uppercase;position:relative;overflow:hidden}
+.glow{position:absolute;right:-60px;top:20px;width:820px;height:620px;background:radial-gradient(closest-side,#d9a3364a,#d9a33600)}
+.strap{position:absolute;left:0;right:0;top:364px;height:172px;background:linear-gradient(#2a2020,#120c0c);box-shadow:0 0 0 4px #000}.strap::before,.strap::after{content:"";position:absolute;left:0;right:0;height:3px;background:#a88a5a}.strap::before{top:10px}.strap::after{bottom:10px}
+img{position:absolute;left:64px;top:50px;width:430px}.cls{position:absolute;left:64px;top:364px;height:172px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap}.cls small{font-weight:800;font-size:34px;line-height:1;color:#e9cf8a}.cls b{font-weight:900;line-height:.9}
+.plate{position:absolute;right:56px;top:86px;width:432px;height:459px}.plate svg{width:100%;height:100%;overflow:visible}.plate p{position:absolute;left:0;right:0;top:51.5%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:38px;line-height:1;color:#80530c}.plate b{display:block;font-weight:900;font-size:124px;line-height:.82;color:#16120e}
+.url{position:absolute;left:64px;bottom:34px;font-weight:700;font-size:30px;text-transform:none;color:#e9cf8a;letter-spacing:.3px}`;
+(async()=>{const home=read('index.html').toString(),defs=home.match(/<svg width="0"[\s\S]*?<\/svg>/)[0].replace(/REIGNING/,'LINEAL'),logo='data:image/png;base64,'+read('text-dark.png').toString('base64');
+const DIV=JSON.parse(read('site.js').toString().match(/const DIV=(\[\[.*?\]\]);/)[1]),L=JSON.parse(read('lineage.json'));
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:630}});fs.mkdirSync(path.join(dir,'share'),{recursive:true});
+const shot=async(file,top,name,y)=>{await p.setContent(`<style>${CSS}</style>${defs}<div class="glow"></div><img src="${logo}"><div class="strap"></div><div class="cls"><small>${top}</small><b id="n">${name}</b></div><div class="plate"><svg viewBox="0 0 320 340"><use href="#p6"/></svg><p>${y?`Since<b>${y}</b>`:'<b style="font-size:62px">Awaiting<br>the first</b>'}</p></div><div class="url">linealchampion.com</div>`);await p.evaluate(async()=>{await document.fonts.ready;const n=document.getElementById('n');let z=118;do{n.style.fontSize=z+'px';z-=2}while(n.getBoundingClientRect().width>610)});await p.screenshot({path:path.join(dir,'share',file+'.jpg'),type:'jpeg',quality:86})};
+await shot('home','The champions of every weight class','The man who beat the man',1884);
+for(const d of DIV){const f=L.find(r=>r.d==d[0]&&!r.brk);await shot((d[1]=='w'?'women-':'')+d[2].toLowerCase().replace(/ /g,'-'),d[1]=='w'?'The woman who beat the woman':'The man who beat the man',(d[1]=='w'?'Women’s ':'')+d[2],f&&f.from.slice(0,4))}
+// icon: the champion's plate, simplified so it reads at 16 pixels
+const icon=bg=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${bg?'<rect width="64" height="64" fill="#0e0b09"/><g transform="translate(6 6) scale(.8125)">':'<g>'}<path d="M17 17 14 2l10 7 8-9 8 9 10-7-3 15z" fill="#e2b22c"/><circle cx="32" cy="36" r="27" fill="#e2b22c"/><circle cx="32" cy="36" r="26" fill="none" stroke="#ffe9a3" stroke-width="2"/><circle cx="32" cy="36" r="21" fill="#c8161d"/><circle cx="32" cy="36" r="16" fill="#fbf8f0"/></g></svg>`;
+fs.writeFileSync(path.join(dir,'icon.svg'),icon(0)+'\n');
+for(const z of [32,180,192,512]){await p.setViewportSize({width:z,height:z});await p.setContent(`<style>body{margin:0}svg{display:block;width:${z}px;height:${z}px}</style>`+icon(z>32));await p.screenshot({path:path.join(dir,`icon-${z}.png`),omitBackground:true})}
+await b.close();console.log(DIV.length+1+' share images and 5 icons drawn')})();
