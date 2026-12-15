@@ -2,7 +2,7 @@
 // node daily.js <site folder> check        verify every question in daily.json against lineage.json
 // node daily.js <site folder> append 60    add 60 days after the last one, then verify (existing days are never changed)
 // The site folder holds index.html (or lineal-champion.html), lineage.json and daily.json.
-const fs=require('fs');const [,,DIR='.',MODE='check',NUM='60']=process.argv;const P=f=>DIR+'/'+f;const R=JSON.parse(fs.readFileSync(P('lineage.json')));const prior=MODE=='new'?[]:JSON.parse(fs.readFileSync(P('daily.json')));const DIV=eval(fs.readFileSync(fs.existsSync(P('index.html'))?P('index.html'):P('lineal-champion.html'),'utf8').match(/const DIV=(\[\[.*?\]\]);/)[1]);
+const fs=require('fs');const [,,DIR='.',MODE='check',NUM='60']=process.argv;const P=f=>DIR+'/'+f;const R=JSON.parse(fs.readFileSync(P('lineage.json')));const prior=MODE=='new'?[]:JSON.parse(fs.readFileSync(P('daily.json')));const DIV=eval(fs.readFileSync(P('site.js'),'utf8').match(/const DIV=(\[\[.*?\]\]);/)[1]);
 const START=prior.length?new Date(Date.parse(prior.at(-1).date)+864e5):new Date(Date.UTC(2026,11,15)),N0=prior.length?prior.at(-1).n:0,DAYS=MODE=='check'?0:+NUM;let sd=+START.toISOString().slice(0,10).replace(/-/g,'');const rnd=()=>{sd=(sd*1664525+1013904223)%4294967296;return sd/4294967296};const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const full=s=>s&&s.length==10,ms=x=>new Date(x.to)-new Date(x.from),y=s=>s.slice(0,4);
 const MON='January February March April May June July August September October November December'.split(' ');const fmt=s=>{const p=s.split('-');return +p[2]+' '+MON[p[1]-1]+' '+p[0]};
