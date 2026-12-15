@@ -179,11 +179,12 @@ dialog::backdrop{background:#0a0705d9}
 .top{gap:8px 14px}.pk{width:300px}#pb1 b{font-size:27px}
 .top .full img{height:80px}
 #menu{display:grid}#mode{display:none}
-#nav{display:none;position:absolute;right:0;top:78px;flex-direction:column;gap:0;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:6px 20px;min-width:210px}
+#nav{display:none;z-index:6;box-shadow:0 18px 50px #0009;position:absolute;right:0;top:78px;flex-direction:column;gap:0;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:6px 20px;min-width:210px}
 #nav.on{display:flex}#nav a,#nav button{padding:12px 0;min-height:46px;border:0;background:none;text-align:left;font-weight:700;font-size:17px}
 }
 @media(max-width:1120px){.title{flex-direction:column;align-items:stretch}.facts{width:auto}}
-@media(max-width:820px){#nav{top:72px}.top{flex-wrap:wrap}.pk{order:9;width:100%;flex:1 0 100%}#pl1{width:100%}}
+@media(max-width:820px){#nav{top:72px}.pk{flex:0 1 300px;min-width:0}}
+@media(max-width:700px){.top{flex-wrap:wrap}.pk{order:9;flex:0 0 min(300px,100%)}.mw{margin-left:auto}#pl1{width:min(430px,calc(100vw - 2*max(4.4vw,16px)))}}
 @media(min-width:1321px){#nav button,#nav .m{display:none}}
 @media(max-width:800px){.d5{width:100%;margin-left:0;order:4}.line>li{grid-template-columns:1fr}.next .in,.q .in,.two,footer .in{grid-template-columns:1fr}}
 @media(max-width:620px){
@@ -197,6 +198,7 @@ dialog::backdrop{background:#0a0705d9}
 .pl b{font-size:21px}.pl span,.pl i{font-size:11px}.now .pl b{font-size:37px}.now .pl span,.now .pl i{font-size:13px}
 .torn{font-size:17px;padding:0 20px}.torn::before,.torn::after{width:18px}.torn.end{font-size:21px}.it.never{width:max(186px,calc(100vw - 204px))}.never .torn{font-size:18px;padding:0 12px 0 28px}.wait{width:112px;height:124px;font-size:18px}
 .d5{width:100%;margin-left:0;order:4}.ctl p{order:-1}#pl1 .sn{display:inline}#pl1 .fn2{display:none}#pl1 b{white-space:nowrap}}
+@media(max-width:350px){.top{gap:8px}.top .full img{height:53px}}
 @media(pointer:coarse){.belt{scroll-snap-type:x proximity}}
 @media(prefers-reduced-motion:no-preference){.belt{scroll-behavior:smooth}.seg svg{transition:transform .15s}}
 </style>
