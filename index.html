@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Every lineal Boxing champion, the man or woman who beat the champion, in every weight class from 1885 to today.">
+<link rel="canonical" href="https://linealchampion.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://linealchampion.com/"><meta property="og:title" content="Lineal Champion"><meta property="og:description" content="Every lineal Boxing champion, the man or woman who beat the champion, in every weight class from 1885 to today.">
+<meta name="theme-color" content="#0e0b09">
+<style>:root{color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Lineal Champion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#0e0b09;--panel:#17120c;--ink:#f5efe3;--soft:#b8a582;--body:#cfc3ad;--line:#2e261a;--edge:#4a3d28;--gold:#e2b22c;--text:#e9cf8a;--hi:#ffe9a3;--torn:#e9cf8a;--tick:#b8a582;--cond:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+:root[data-mode=light]{color-scheme:light;--bg:#f5efe3;--panel:#fffaf0;--ink:#16120e;--soft:#5b4f43;--body:#3a3028;--line:#d6cbb6;--edge:#c9bda6;--gold:#b98d3c;--text:#835509;--hi:#16120e;--torn:#7a1010;--tick:#5b4f43}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Sofia Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(4.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1312px;margin-inline:auto}
+h2{font:900 clamp(40px,5.6vw,64px)/.92 var(--cond);text-transform:uppercase;text-wrap:balance}
+.lead{max-width:62ch;color:var(--body);margin-top:10px}
+/* logo: the owner's artwork, as supplied */
+.logo img{display:none}
+:root:not([data-mode=light]) .logo .d,:root[data-mode=light] .logo .l{display:block}
+/* hero */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-block:calc(env(safe-area-inset-top,0px) + 22px) 40px;overflow:hidden}
+.top{display:flex;align-items:center;gap:26px;position:relative;z-index:3}
+.logo{display:block;margin-right:auto}
+.top .full img{width:auto;height:92px}
+.top{padding-bottom:16px;border-bottom:1px solid var(--line)}#nav{display:flex;gap:26px}
+#nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding-block:12px}
+#nav a:hover{color:var(--text)}
+.mw{display:flex;border:1px solid var(--edge);border-radius:24px;padding:2px;flex:none}
+.mw button{border:0;background:none;min-height:42px;padding:0 18px;border-radius:21px;font-weight:700;font-size:16px}
+.mw [aria-pressed=true]{background:#e2b22c;color:#0e0b09}
+:root[data-mode=light] .mw [aria-pressed=true]{background:#16120e;color:#f5efe3}
+.rd{width:44px;height:44px;flex:none;border-radius:22px;border:1px solid var(--edge);background:none;color:var(--text);display:grid;place-items:center;padding:0}
+.rd:hover{border-color:var(--gold)}
+#mode .moon,:root[data-mode=light] #mode :is(circle,.sun){display:none}:root[data-mode=light] #mode .moon{display:block}
+.rd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#menu{display:none}
+.pk{position:relative;margin-right:auto;width:330px;max-width:100%}
+.pk>label,.pk>span{display:block;font-size:15px;font-weight:600;color:var(--soft);margin-bottom:6px}
+#pb1{width:100%;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);text-align:left}
+#pb1:hover{border-color:var(--text)}
+#pb1 b{flex:1;font:900 29px/1 var(--cond);text-transform:uppercase;white-space:nowrap}
+#pb1 svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--text);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#pb1[aria-expanded=true] svg{transform:rotate(180deg)}
+#pl1{position:absolute;left:0;top:calc(100% + 8px);width:max(100%,430px);max-height:min(470px,62vh);overflow-y:auto;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:6px;box-shadow:0 18px 50px #0009;z-index:5}
+#pl1 button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;min-height:46px;padding:5px 12px;border:0;border-radius:8px;background:none;text-align:left}
+#pl1 b{font:800 22px/1 var(--cond);text-transform:uppercase}
+#pl1 small{font-size:13px;color:var(--soft);margin-left:8px;font-family:"Sofia Sans",Arial,sans-serif;font-weight:400;text-transform:none}
+#pl1 em{font-style:normal;font-size:15px;font-weight:600;text-align:right}#pl1 .sn{display:none}#pl1 .no em{color:var(--soft);font-weight:400}
+#pl1 button:hover,#pl1 button:focus-visible{background:var(--line)}
+#pl1 [aria-selected=true],#pl1 [aria-selected=true]:hover{background:#e2b22c;color:#0e0b09}#pl1 [aria-selected=true] :is(small,em){color:#0e0b09}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:22px;position:relative;z-index:1}
+.eye{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+h1{font:900 clamp(60px,9vw,128px)/.84 var(--cond);text-transform:uppercase;text-wrap:balance;margin-top:8px}
+h1.vac{font-size:clamp(60px,7.2vw,104px)}
+.sub{font:800 clamp(28px,2.9vw,40px)/1 var(--cond);text-transform:uppercase;color:var(--text);margin-top:8px}
+.why{color:var(--body);max-width:60ch;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;width:370px;flex:none}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{font:900 32px/1 var(--cond);text-transform:uppercase}
+/* belt */
+.beltwrap{position:relative;margin-top:10px;margin-inline:calc(50% - 50vw)}
+.beltwrap::before{content:"";position:absolute;right:8%;top:-70px;width:520px;max-width:90%;height:420px;background:radial-gradient(closest-side,#d9a33638,#d9a33600);pointer-events:none}
+:root[data-mode=light] .beltwrap::before{display:none}
+.belt{--h:104px;--bay:250px;position:relative;display:flex;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.belt::-webkit-scrollbar{display:none}
+.belt.drag,.belt.drag *{cursor:grabbing}.belt.drag{scroll-behavior:auto}
+.it{flex:none;width:176px;scroll-snap-align:center}
+.it.now{width:270px}.it.gap{width:170px}.it.never{width:min(560px,74vw)}.it.buckle{width:176px}
+.it.pad{flex:1 0 clamp(24px,13vw,190px);width:auto;scroll-snap-align:none}.it.pad:first-child{scroll-snap-align:start}.it.pad:last-child{scroll-snap-align:end}
+.bay{height:var(--bay);display:grid;align-items:center}
+.seg{height:var(--h);position:relative;background:linear-gradient(#2a2020,#120c0c);border-block:4px solid #000;box-shadow:inset 0 6px 0 -4px #a88a5a,inset 0 -6px 0 -4px #a88a5a}
+.no .seg{visibility:hidden}
+.seg button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;background:none;padding:0;width:150px;height:165px}
+.e3 .seg button{height:172px}.now .seg button{width:226px;height:240px}
+.seg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seg button:hover svg{transform:scale(1.04)}
+.pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-family:var(--cond);text-transform:uppercase;line-height:1;white-space:nowrap;pointer-events:none}
+.pl span{font-weight:800;font-size:12px}.pl b{font-weight:900;font-size:24px;line-height:.9;margin:2px 0 4px}.pl i{font-style:normal;font-weight:700;font-size:12px}
+.e1 .pl{color:#1c2226}.e2 .pl{color:#f0d58f}.e3 .pl{color:#fff;top:47%}.e4 .pl{color:#fff}.e5 .pl{color:#efd896}
+.now .pl{color:#16120e;top:51%}.now .pl span{font-size:15px}.now .pl b{font-size:44px}.now .pl i{font-size:14px;color:#80530c}
+.torn{height:var(--h);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 28px;font:800 20px/1.02 var(--cond);text-transform:uppercase;color:var(--torn)}
+.torn small{font:600 13px/1.25 "Sofia Sans",sans-serif;text-transform:none;margin-top:4px;color:var(--body)}
+.torn::before,.torn::after{content:"";position:absolute;top:0;width:22px;height:100%;background:#2b2020}
+.torn::before{left:-1px;clip-path:polygon(0 0,70% 0,30% 12%,100% 24%,40% 38%,85% 52%,25% 66%,95% 80%,50% 90%,80% 100%,0 100%)}
+.torn::after{right:-1px;clip-path:polygon(100% 0,30% 0,70% 12%,0 24%,60% 38%,15% 52%,75% 66%,5% 80%,50% 90%,20% 100%,100% 100%)}
+.torn.end{font-size:25px}.torn.end::after,.torn.start::before{display:none}
+.it.gap.last{width:240px}
+.never .torn{align-items:flex-start;text-align:left;padding-left:40px;font-size:clamp(20px,2.4vw,30px)}
+.wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:134px;height:148px;border:2px dashed #b98d3c;border-radius:24px;background:#0e0b0999;color:#e9cf8a;display:grid;place-content:center;text-align:center;font:800 20px/1 var(--cond);text-transform:uppercase}
+.tick{height:30px;border-top:2px solid var(--gold);padding:3px 0 0 6px;font-size:13px;line-height:1.4;font-weight:700;color:var(--tick);position:relative}
+.tick:not(:empty)::before{content:"";position:absolute;left:0;top:0;width:1px;height:26px;background:var(--edge)}
+.tick.hot{color:var(--hi)}
+.ctl{display:flex;align-items:center;gap:10px 12px;margin-top:18px;position:relative;z-index:1}
+.pill{min-height:44px;padding:0 18px;border:1px solid var(--edge);border-radius:22px;background:none;font-weight:700;font-size:15px;white-space:nowrap;flex:none}
+.pill:hover{border-color:var(--gold)}
+.ctl p{font-size:15px;line-height:1.4;color:var(--soft);margin-left:8px}
+.d5{margin-left:auto;flex:none;display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 20px 10px 14px;border:1px solid #e2b22c;border-radius:10px;text-decoration:none;background:#17120c;color:#cfc3ad}
+.d5:hover{background:#2a2114}
+.d5 b{display:block;font:900 24px/1 var(--cond);text-transform:uppercase;color:#ffe9a3}.d5 small{font-size:13px;line-height:1.3;display:block}
+.mini{display:flex;gap:4px}.mini i{width:10px;height:26px;border-radius:2px;background:#4a3d28}.mini .ok{background:#e2b22c}.mini .ko{background:none;border:2px solid #8d784f}
+/* next */
+.next{background:#e2b22c;color:#0e0b09}
+.next .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
+.days{font:900 clamp(110px,18vw,230px)/.8 var(--cond)}
+.days small{display:block;font:700 19px/1.3 "Sofia Sans",sans-serif;margin-top:12px}
+.next p{margin-top:10px;max-width:60ch}
+/* card */
+.card{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
+.card button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0}
+.card button>span{color:var(--soft)}
+.card b{font:900 clamp(28px,3vw,40px)/.95 var(--cond);text-transform:uppercase;grid-row:2}
+.card em{font-style:normal;color:var(--soft);font-size:15px;grid-row:2;text-align:right}
+.card .open b{color:var(--soft);font-weight:700}
+.card button:hover b,.card [aria-current] b{color:var(--text)}
+.tally{font:800 clamp(22px,2.6vw,30px)/1.1 var(--cond);margin-top:14px;color:var(--text)}
+/* lineage */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+input[type=search]{flex:1 1 220px;font-size:16px;min-height:48px;border-radius:24px;border:1px solid var(--edge);padding:0 18px;background:var(--panel);color:var(--ink)}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:#e2b22c}
+.line{list-style:none;padding:0;margin-top:20px}
+.line>li{display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;padding-block:20px;border-top:1px solid var(--line)}
+.yr{font:900 30px/1 var(--cond);color:var(--text)}
+.nm{border:0;background:none;padding:0;text-align:left;font:900 clamp(34px,3.8vw,50px)/.9 var(--cond);text-transform:uppercase}
+.nm:hover{color:var(--text)}
+.bar{height:10px;border-radius:2px;background:var(--gold);margin-top:10px;min-width:3px}
+.len{font-size:15px;color:var(--soft)}
+.how{font-weight:600}
+.say{color:var(--body);margin-top:4px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--text);padding-block:6px}
+.more{margin:22px auto 0;display:block}
+.line>.gap{background:var(--panel);border:1px dashed var(--edge);margin-inline:-16px;padding-inline:16px;border-radius:6px}
+.line>.gap+li{border-top:0}
+.gap h3{font:900 30px/1 var(--cond);text-transform:uppercase;color:var(--torn)}.gap .yr{color:var(--torn)}
+/* daily five: stays black in both modes */
+.q{background:#17120c;color:#f5efe3;border-block:2px solid #e2b22c;scroll-margin-top:0}
+.q .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,6vw,80px);align-items:center}
+.q h2{margin-bottom:8px;color:#ffe9a3;font-size:clamp(38px,4.4vw,54px)}
+.q .ask{font:900 clamp(36px,4.6vw,60px)/.92 var(--cond);text-transform:uppercase;text-wrap:balance}
+.spon{font-size:15px;color:#b8a582;margin-bottom:16px}
+.pips{display:flex;gap:8px;margin-bottom:16px}.pips i{width:38px;height:12px;border-radius:3px;background:#4a3d28}.pips .on{background:#f5efe3}.pips .ok{background:#e2b22c}.pips .ko{background:none;border:2px solid #8d784f}
+.opts{display:grid;gap:10px}
+.q button{border:1px solid #6b5a3c;background:none;border-radius:10px;padding:0 18px;min-height:58px;text-align:left;font:800 25px/1 var(--cond);color:#f5efe3}
+.q button:hover:not(:disabled){border-color:#e2b22c;color:#ffe9a3}
+.q button:disabled{cursor:default;color:#b8a582}
+.q .yes,.q .yes:disabled{background:#e2b22c;border-color:#e2b22c;color:#0e0b09}
+.q .no,.q .no:disabled{color:#cfc3ad;text-decoration:line-through;border-style:dashed}
+.q .go,.q .go:hover:not(:disabled){background:#f5efe3;border-color:#f5efe3;color:#16120e;text-align:center}
+.q pre{white-space:pre-wrap;font:700 20px/1.5 "Sofia Sans",sans-serif;margin:0 0 6px;background:#0e0b09;border:1px solid #e2b22c;padding:16px 18px;border-radius:10px}
+.q #msg{min-height:3.2em;margin-top:14px;color:#cfc3ad}.q #msg b{font-size:20px;color:#ffe9a3}
+/* text */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,5vw,72px);margin-top:26px}
+.two h3{font:900 28px/1 var(--cond);margin-bottom:6px;text-transform:uppercase;color:var(--text)}
+.two p{color:var(--body)}
+footer{border-top:1px solid var(--line)}
+footer .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+footer .logo img{width:clamp(200px,20vw,270px);height:auto}
+footer p{max-width:68ch;color:var(--body)}footer p a{color:inherit;font-weight:700}footer p+p{margin-top:12px}
+dialog{border:1px solid var(--gold);padding:0;width:min(680px,calc(100vw - 24px));max-height:88vh;background:var(--bg);color:var(--ink);border-radius:12px}
+dialog::backdrop{background:#0a0705d9}
+.ph{background:#17120c;color:#f5efe3;border-bottom:2px solid #e2b22c;padding:20px 22px;display:flex;gap:12px;align-items:start}
+.ph h2{font:900 clamp(36px,8vw,66px)/.86 var(--cond);flex:1}
+.ph button{border:1px solid #6b5a3c;background:none;color:#f5efe3;border-radius:22px;min-height:44px;padding:0 18px;font-weight:700}
+.pb{padding:20px 22px 26px}.pb h3{font:900 28px/1 var(--cond);margin-top:22px;text-transform:uppercase;color:var(--text)}.pb h3:first-child{margin-top:0}
+.pb ol{padding-left:22px;margin-top:6px}
+@media(max-width:1120px){.ctl{flex-wrap:wrap}.ctl p{order:5;width:100%;margin-left:0}}
+@media(max-width:1320px){
+.top{gap:8px 14px}.pk{width:300px}#pb1 b{font-size:27px}
+.top .full img{height:80px}
+#menu{display:grid}#mode{display:none}
+#nav{display:none;position:absolute;right:0;top:78px;flex-direction:column;gap:0;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:6px 20px;min-width:210px}
+#nav.on{display:flex}#nav a,#nav button{padding:12px 0;min-height:46px;border:0;background:none;text-align:left;font-weight:700;font-size:17px}
+}
+@media(max-width:1120px){.title{flex-direction:column;align-items:stretch}.facts{width:auto}}
+@media(max-width:820px){#nav{top:72px}.top{flex-wrap:wrap}.pk{order:9;width:100%;flex:1 0 100%}#pl1{width:100%}}
+@media(min-width:1321px){#nav button,#nav .m{display:none}}
+@media(max-width:800px){.d5{width:100%;margin-left:0;order:4}.line>li{grid-template-columns:1fr}.next .in,.q .in,.two,footer .in{grid-template-columns:1fr}}
+@media(max-width:620px){
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.top .full img{height:62px}.mw button{padding:0 11px;font-size:14px}.card{grid-template-columns:1fr}
+#nav{top:60px}
+.title{margin-top:20px}.eye{font-size:13px;letter-spacing:.1em}.facts dd{font-size:27px}
+.belt{--h:88px;--bay:212px}.it{width:150px}.it.gap{width:132px}.it.gap.last{width:176px}.it.now{width:216px}
+.it.pad{flex-basis:54px}.eye span{display:none}
+.seg button{width:130px;height:143px}.e3 .seg button{height:149px}.now .seg button{width:190px;height:202px}
+.pl b{font-size:21px}.pl span,.pl i{font-size:11px}.now .pl b{font-size:37px}.now .pl span,.now .pl i{font-size:13px}
+.torn{font-size:17px;padding:0 20px}.torn::before,.torn::after{width:18px}.torn.end{font-size:21px}.it.never{width:max(186px,calc(100vw - 204px))}.never .torn{font-size:18px;padding:0 12px 0 28px}.wait{width:112px;height:124px;font-size:18px}
+.d5{width:100%;margin-left:0;order:4}.ctl p{order:-1}#pl1 .sn{display:inline}#pl1 .fn2{display:none}#pl1 b{white-space:nowrap}}
+@media(pointer:coarse){.belt{scroll-snap-type:x proximity}}
+@media(prefers-reduced-motion:no-preference){.belt{scroll-behavior:smooth}.seg svg{transition:transform .15s}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ni" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#f6f8f9"/><stop offset="0.5" stop-color="#b3b9be"/><stop offset="1" stop-color="#6c7378"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#f5dc96"/><stop offset="0.55" stop-color="#c08a32"/><stop offset="1" stop-color="#7d5313"/></linearGradient>
+<linearGradient id="au" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="0.55" stop-color="#e2b22c"/><stop offset="1" stop-color="#8f5f12"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#b9c0c6"/><stop offset="0.5" stop-color="#e8ecef"/><stop offset="1" stop-color="#59626a"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efd896"/><stop offset="1" stop-color="#b98d3c"/></linearGradient>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="5" fill="#4a5157"/></pattern>
+<pattern id="brush" width="200" height="3" patternUnits="userSpaceOnUse"><rect width="200" height="1" fill="#ffffff" opacity="0.18"/></pattern>
+<symbol id="p1" viewBox="0 0 200 220">
+<ellipse cx="100" cy="110" rx="92" ry="104" fill="url(#ni)" stroke="#4a5157" stroke-width="2"/>
+<ellipse cx="100" cy="110" rx="84" ry="96" fill="url(#hatch)" opacity="0.55"/>
+<ellipse cx="100" cy="110" rx="78" ry="90" fill="none" stroke="#4a5157" stroke-width="1.5" stroke-dasharray="2 3"/>
+<ellipse cx="100" cy="110" rx="68" ry="80" fill="#eef0f1" stroke="#4a5157" stroke-width="2.5"/>
+<path d="M66 16 Q100 -2 134 16" fill="none" stroke="#4a5157" stroke-width="3"/>
+<path d="M66 204 Q100 222 134 204" fill="none" stroke="#4a5157" stroke-width="3"/>
+<circle cx="100" cy="8" r="6" fill="url(#ni)" stroke="#4a5157" stroke-width="1.5"/>
+<circle cx="100" cy="212" r="6" fill="url(#ni)" stroke="#4a5157" stroke-width="1.5"/>
+<circle cx="10" cy="110" r="6" fill="url(#ni)" stroke="#4a5157" stroke-width="1.5"/>
+<circle cx="190" cy="110" r="6" fill="url(#ni)" stroke="#4a5157" stroke-width="1.5"/>
+</symbol>
+<symbol id="p2" viewBox="0 0 200 220">
+<polygon points="60,4 140,4 150,16 178,16 178,44 196,60 196,160 178,176 178,204 150,204 140,216 60,216 50,204 22,204 22,176 4,160 4,60 22,44 22,16 50,16" fill="url(#br)" stroke="#6a4610" stroke-width="2"/>
+<g stroke="#7d5313" stroke-width="2" opacity="0.5"><line x1="100" y1="110" x2="188" y2="110"/><line x1="100" y1="110" x2="185" y2="132.8"/><line x1="100" y1="110" x2="176.2" y2="154"/><line x1="100" y1="110" x2="162.2" y2="172.2"/><line x1="100" y1="110" x2="144" y2="186.2"/><line x1="100" y1="110" x2="122.8" y2="195"/><line x1="100" y1="110" x2="100" y2="198"/><line x1="100" y1="110" x2="77.2" y2="195"/><line x1="100" y1="110" x2="56" y2="186.2"/><line x1="100" y1="110" x2="37.8" y2="172.2"/><line x1="100" y1="110" x2="23.8" y2="154"/><line x1="100" y1="110" x2="15" y2="132.8"/><line x1="100" y1="110" x2="12" y2="110"/><line x1="100" y1="110" x2="15" y2="87.2"/><line x1="100" y1="110" x2="23.8" y2="66"/><line x1="100" y1="110" x2="37.8" y2="47.8"/><line x1="100" y1="110" x2="56" y2="33.8"/><line x1="100" y1="110" x2="77.2" y2="25"/><line x1="100" y1="110" x2="100" y2="22"/><line x1="100" y1="110" x2="122.8" y2="25"/><line x1="100" y1="110" x2="144" y2="33.8"/><line x1="100" y1="110" x2="162.2" y2="47.8"/><line x1="100" y1="110" x2="176.2" y2="66"/><line x1="100" y1="110" x2="185" y2="87.2"/></g>
+<rect x="30" y="34" width="140" height="152" rx="6" fill="none" stroke="#6a4610" stroke-width="2"/>
+<circle cx="100" cy="110" r="64" fill="#1b1712" stroke="url(#br)" stroke-width="5"/>
+<circle cx="100" cy="110" r="57" fill="none" stroke="#c08a32" stroke-width="1"/>
+</symbol>
+<symbol id="p3" viewBox="0 0 200 230">
+<path fill="url(#au)" stroke="#8a5810" stroke-width="2" d="M100 6l20 16 26-6 8 25 26 8-4 27 17 21-15 22 5 27-25 10-7 26-27-3-24 24-24-24-27 3-7-26-25-10 5-27L7 97l17-21-4-27 26-8 8-25 26 6z"/>
+<circle cx="100" cy="108" r="72" fill="#b3141b" stroke="#8a5810" stroke-width="2"/>
+<g stroke="#8a5810" stroke-width="1.5"><circle cx="163" cy="108" r="5" fill="#ffffff"/><circle cx="144.5" cy="152.5" r="5" fill="#8fd0ff"/><circle cx="100" cy="171" r="5" fill="#ffffff"/><circle cx="55.5" cy="152.5" r="5" fill="#8fd0ff"/><circle cx="37" cy="108" r="5" fill="#ffffff"/><circle cx="55.5" cy="63.5" r="5" fill="#8fd0ff"/><circle cx="100" cy="45" r="5" fill="#ffffff"/><circle cx="144.5" cy="63.5" r="5" fill="#8fd0ff"/></g>
+<circle cx="100" cy="108" r="56" fill="#0f3d63" stroke="url(#au)" stroke-width="4"/>
+</symbol>
+<symbol id="p4" viewBox="0 0 200 220">
+<polygon points="190.5,147.5 137.5,200.5 62.5,200.5 9.5,147.5 9.5,72.5 62.5,19.5 137.5,19.5 190.5,72.5" fill="url(#cr)" stroke="#3d454c" stroke-width="2"/>
+<polygon points="177.8,142.3 132.3,187.8 67.7,187.8 22.2,142.3 22.2,77.7 67.7,32.2 132.3,32.2 177.8,77.7" fill="url(#au)" stroke="#8f5f12" stroke-width="1.5"/>
+<g stroke="#ffffff" stroke-width="1" opacity="0.6"><line x1="190.5" y1="147.5" x2="177.8" y2="142.3"/><line x1="137.5" y1="200.5" x2="132.3" y2="187.8"/><line x1="62.5" y1="200.5" x2="67.7" y2="187.8"/><line x1="9.5" y1="147.5" x2="22.2" y2="142.3"/><line x1="9.5" y1="72.5" x2="22.2" y2="77.7"/><line x1="62.5" y1="19.5" x2="67.7" y2="32.2"/><line x1="137.5" y1="19.5" x2="132.3" y2="32.2"/><line x1="190.5" y1="72.5" x2="177.8" y2="77.7"/></g>
+<circle cx="100" cy="110" r="64" fill="#111111" stroke="url(#cr)" stroke-width="5"/>
+<g fill="url(#cr)"><circle cx="100" cy="40" r="4"/><circle cx="100" cy="180" r="4"/><circle cx="30" cy="110" r="4"/><circle cx="170" cy="110" r="4"/></g>
+</symbol>
+<symbol id="p5" viewBox="0 0 200 220">
+<rect x="8" y="8" width="184" height="204" rx="30" fill="url(#mg)" stroke="#8f5f12" stroke-width="1.5"/>
+<rect x="8" y="8" width="184" height="204" rx="30" fill="url(#brush)"/>
+<rect x="20" y="20" width="160" height="180" rx="22" fill="none" stroke="#8f5f12" stroke-width="1.5"/>
+<rect x="30" y="46" width="140" height="128" rx="12" fill="#0e0b09"/>
+<polygon points="100,26 108,34 100,42 92,34" fill="#0e0b09"/>
+<rect x="76" y="184" width="48" height="4" rx="2" fill="#0e0b09"/>
+</symbol>
+<symbol id="p6" viewBox="0 0 320 340">
+<polygon points="122,52 110,10 138,32 160,2 182,32 210,10 198,52" fill="url(#au)" stroke="#8f5f12" stroke-width="2"/>
+<circle cx="110" cy="10" r="5" fill="#ffffff"/><circle cx="160" cy="3" r="6" fill="#c8161d"/><circle cx="210" cy="10" r="5" fill="#ffffff"/>
+<circle cx="160" cy="175" r="146" fill="none" stroke="url(#au)" stroke-width="12" stroke-dasharray="10 6.6"/>
+<circle cx="160" cy="175" r="140" fill="url(#au)" stroke="#8f5f12" stroke-width="2"/>
+<circle cx="160" cy="175" r="120" fill="#c8161d" stroke="#8f5f12" stroke-width="2"/>
+<g stroke="#8f5f12" stroke-width="1.5"><circle cx="270" cy="175" r="6" fill="#ffffff"/><circle cx="255.3" cy="230" r="6" fill="#ffe9a3"/><circle cx="215" cy="270.3" r="6" fill="#ffffff"/><circle cx="160" cy="285" r="6" fill="#ffe9a3"/><circle cx="105" cy="270.3" r="6" fill="#ffffff"/><circle cx="64.7" cy="230" r="6" fill="#ffe9a3"/><circle cx="50" cy="175" r="6" fill="#ffffff"/><circle cx="64.7" cy="120" r="6" fill="#ffe9a3"/><circle cx="105" cy="79.7" r="6" fill="#ffffff"/><circle cx="160" cy="65" r="6" fill="#ffe9a3"/><circle cx="215" cy="79.7" r="6" fill="#ffffff"/><circle cx="255.3" cy="120" r="6" fill="#ffe9a3"/></g>
+<circle cx="160" cy="175" r="100" fill="#fbf8f0" stroke="url(#au)" stroke-width="5"/>
+<circle cx="160" cy="175" r="92" fill="none" stroke="#e2b22c" stroke-width="1"/>
+<rect x="104" y="300" width="112" height="28" rx="4" fill="#0e0b09" stroke="url(#au)" stroke-width="2"/>
+<text x="160" y="320" text-anchor="middle" fill="#ffe9a3" style="font: 800 17px 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: 3px">REIGNING</text>
+</symbol>
+</defs></svg>
+
+<header class="hero band"><div class="in">
+<div class="top">
+<a class="logo full" href="#hw" aria-label="Lineal Champion, home"><img class="d" src="text-dark.png" width="820" height="401" loading="lazy" alt="Lineal Champion"><img class="l" src="text-light.png" width="820" height="401" loading="lazy" alt="Lineal Champion"></a>
+<div class="pk" id="pk"><span id="pl0">Pick your weight class</span><button id="pb1" aria-haspopup="listbox" aria-expanded="false" aria-controls="pl1" aria-labelledby="pl0 pb2"><b id="pb2">Heavyweight</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div id="pl1" role="listbox" aria-labelledby="pl0" hidden></div></div>
+<nav id="nav" aria-label="Sections"><a href="#champions">Champions</a><a href="#lineage">Lineage</a><a class="m" href="#quiz">The Daily Five</a><a href="#standard">The rules</a><button id="mode2">Light mode</button></nav>
+<div class="mw" role="group" aria-label="Men or women"><button id="bm" aria-pressed="true">Men</button><button id="bw" aria-pressed="false">Women</button></div>
+<button class="rd" id="mode" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path class="sun" d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><path class="moon" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+<button class="rd" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="title"><div><p class="eye" id="eye">Heavyweight · over 200 lb · the line since 1885</p><h1 id="head">Oleksandr Usyk</h1><p class="sub" id="sub">is the man who beat the man</p><p class="why" id="why" hidden></p></div><dl class="facts" id="facts"></dl></div>
+<div class="beltwrap"><div class="belt" id="belt" tabindex="0" role="region" aria-label="Line of champions, oldest to newest"><p>Loading the line of champions…</p></div></div>
+<div class="ctl"><button class="pill" id="first">‹ Back to 1885</button><button class="rd" id="prev" aria-label="Earlier champion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rd" id="nxt" aria-label="Later champion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="pill" id="now">Today</button><p id="hint"></p>
+<a class="d5" href="#quiz"><span class="mini" id="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><b>The Daily Five</b><small id="d5t">Five questions, one try. Play today’s</small></span></a></div>
+</div></header>
+
+<section class="next band" id="nextfight" hidden><div class="in"><div class="days"><span id="dn"></span><small id="dl"></small></div><div id="nf"></div></div></section>
+
+<section class="band" id="champions"><div class="in"><h2 id="cardh">Who holds the line today</h2><p class="tally" id="tally"></p><ul class="card" id="card"></ul></div></section>
+
+<section class="band" id="lineage" style="padding-top:0"><div class="in"><h2 id="lh">The heavyweight line</h2><p class="lead">Every reign, and how it was won and lost. The bar shows how long each champion lasted. Dashed boxes are the years when nobody was the champion.</p>
+<div class="tools"><input type="search" id="find" placeholder="Find a champion or opponent" aria-label="Find a champion or opponent"><label><input type="checkbox" id="cont"> Contested only</label><button class="pill" id="ord">Show oldest first</button></div>
+<ol class="line" id="line"></ol><button class="pill more" id="more"></button></div></section>
+
+<section class="q band" id="quiz"><div class="in"><div><h2 id="qh">The Daily Five</h2><div class="pips" id="pips"></div><p class="ask" id="ask"></p><p id="msg" aria-live="polite"></p></div><div class="opts" id="opts"></div></div></section>
+
+<section class="band" id="disputes"><div class="in"><h2 id="dh">Where the record-keepers disagree</h2><div class="two" id="dis"></div></div></section>
+
+<section class="band" id="standard" style="padding-top:0"><div class="in"><h2>How the line is kept</h2><div class="two">
+<div><h3>Titles change hands in the ring</h3><p>A decision, stoppage or disqualification transfers the title. A commission cannot award it and a promoter cannot sell it.</p></div>
+<div><h3>A champion who leaves ends his reign</h3><p>Retiring, vacating or moving weight opens a break, and the break is dated. That applies to the unbeaten too.</p></div>
+<div><h3>Being stripped is not always a break</h3><p>Ali kept the lineal title through his exile, because he was stripped for a reason outside the sport. Failing to defend is different, and does open a break.</p></div>
+<div><h3>The two best available close a break</h3><p>Where a restoration rests on consensus rather than a clear number one against number two, the entry says so.</p></div>
+<div><h3>A bad decision still counts</h3><p>A robbery is recorded as a transfer and marked as contested. This register does not re-score fights.</p></div>
+<div><h3>The women’s line starts at undisputed</h3><p>In women’s Boxing the belts came first, so a line begins the first time one woman held all four. In three divisions that has never happened.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><a class="logo" href="#hw" aria-label="Lineal Champion, back to the top"><img class="d" src="text-dark.png" width="820" height="401" loading="lazy" alt="Lineal Champion"><img class="l" src="text-light.png" width="820" height="401" loading="lazy" alt="Lineal Champion"></a><div><p>Records checked to <span id="chk">15 December 2026</span>. Every men’s reign has been compared with the Cyber Boxing Zone and Barry Hugman lists, and the line also draws on The Ring, the Transnational Boxing Rankings Board, BoxRec and fight reports. They do not always agree. No list of lineal champions is official, including this one.</p><p>Found a mistake? <a href="mailto:records@linealchampion.com">records@linealchampion.com</a></p><p>The only things saved are your Daily Five streak and your light or dark choice, and they stay on your own device.</p><p>© 2026 Conn LLC. An independent register, not a sanctioning body.</p></div></div></footer>
+
+<dialog id="dlg" aria-labelledby="pn"><div class="ph"><h2 id="pn"></h2><button id="x">Close</button></div><div class="pb" id="pb"></div></dialog>
+
+<script>
+{
+const DIV=[["hw","m","Heavyweight",0],["cw","m","Cruiserweight",0],["lhw","m","Light Heavyweight",0],["smw","m","Super Middleweight",0],["mw","m","Middleweight",0],["jmw","m","Junior Middleweight",0],["ww","m","Welterweight",0],["jww","m","Junior Welterweight",0],["lw","m","Lightweight",0],["jlw","m","Junior Lightweight",0],["fw","m","Featherweight",0],["jfw","m","Junior Featherweight",0],["bw","m","Bantamweight",0],["jbw","m","Junior Bantamweight",0],["flw","m","Flyweight",0],["jflw","m","Junior Flyweight",0],["mmw","m","Minimumweight",0],["whw","w","Heavyweight",0],["wlhw","w","Light Heavyweight",1],["wsmw","w","Super Middleweight",0],["wmw","w","Middleweight",0],["wjmw","w","Light Middleweight",0],["www","w","Welterweight",0],["wjww","w","Light Welterweight",0],["wlw","w","Lightweight",0],["wjlw","w","Super Featherweight",0],["wfw","w","Featherweight",0],["wjfw","w","Super Bantamweight",0],["wbw","w","Bantamweight",0],["wjbw","w","Super Flyweight",1],["wflw","w","Flyweight",0],["wjflw","w","Light Flyweight",1],["wmmw","w","Minimumweight",0],["waw","w","Atomweight",0]];
+const LB={hw:'over 200 lb',cw:'200 lb',lhw:'175 lb',smw:'168 lb',mw:'160 lb',jmw:'154 lb',ww:'147 lb',jww:'140 lb',lw:'135 lb',jlw:'130 lb',fw:'126 lb',jfw:'122 lb',bw:'118 lb',jbw:'115 lb',flw:'112 lb',jflw:'108 lb',mmw:'105 lb',aw:'102 lb'};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NOWD=new Date(),MON='January February March April May June July August September October November December'.split(' ');
+const T={};document.documentElement.lang='en';let full=false,cur='hw',newest=true,DIS=[],ALL=[],good=0;
+const D=k=>DIV.find(d=>d[0]==k),lb=k=>k=='whw'?'heaviest class':LB[k[0]=='w'&&k!='ww'?k.slice(1):k];
+const fem=()=>D(cur)[1]=='w';
+const pd=s=>{const p=s.split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)};
+const fmt=s=>{const p=s.split('-');return (p[2]?+p[2]+' ':'')+(p[1]?MON[p[1]-1]+' ':'')+p[0]};
+const ms=r=>Math.max(0,(r.to?pd(r.to):NOWD)-pd(r.from));
+const len=r=>{const a=pd(r.from),b=r.to?pd(r.to):NOWD;let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;if(m<1){const d=Math.round((b-a)/864e5);return d+(d==1?' day':' days')}const y=m/12|0,n=m%12;return [y&&y+(y==1?' year':' years'),n&&n+(n==1?' month':' months')].filter(Boolean).join(', ')};
+const yrs=r=>{const a=r.from.slice(0,4),b=r.to?r.to.slice(0,4):'today';return a==b?a:a+'–'+b};
+const reigns=k=>T[k].filter(r=>!r.brk),last=k=>T[k][T[k].length-1];
+const HOW={KO:'by knockout',TKO:'by stoppage',RTD:'by corner retirement',UD:'by unanimous decision',SD:'by split decision',MD:'by majority decision',PTS:'on points',DQ:'by disqualification',TD:'by technical decision',D:'by draw'};
+const how=m=>{if(!m)return'';const[a,b]=m.split(' ');return ' '+(HOW[a]||a)+(b?/KO|RTD|DQ/.test(a)?' in round '+b:' over '+b+' rounds':'')};
+const won=r=>(r.vac?(r.beat?'Beat '+r.beat+' for the vacant title':'Recognised as champion'):r.beat?'Beat '+r.beat:'Recognised as champion')+how(r.beat&&r.m)+(r.v?', '+r.v:'');
+const lost=(r,n)=>!r.to?'Still champion.':r.end=='lost'?'Lost it to '+(n&&!n.brk?n.name:r.lost)+how(r.lm)+', '+fmt(r.to)+'.':({retired:'Retired as champion',vacated:'Gave up the title',stripped:'Stripped of the title',died:'Died as champion'})[r.end]+', '+fmt(r.to)+'.';
+const split=n=>{n=n.replace(/ "[^"]*"/,'').replace(/^(\S+ )"[^"]*" /,'$1');const p=n.split(' ');let j=p.length-1;if(/^(Jr\.?|II|III)$/.test(p[j]))j--;if(j>1&&/^(De|La|Dos|Los|Van|Von|Da)$/i.test(p[j-1]))j--;if(j>1&&/^(De)$/i.test(p[j-1]))j--;return [p.slice(0,j).join(' '),p.slice(j).join(' ')]};
+
+const FACE=[0,136,114,112,118,140,184],era=x=>{const y=+x.from.slice(0,4);return y<1920?1:y<1960?2:y<1990?3:y<2015?4:5};
+const short=d=>d[2].replace(/ /g,' ').replace(/(\w)weight$/,'$1').replace(/^Minimum$/,'Minimum');
+const cx=document.createElement('canvas').getContext('2d'),tw=(t,w,z)=>{cx.font=`${w} ${z}px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif`;return cx.measureText(t.toUpperCase()).width};
+function fit(){const ph=innerWidth<=620;for(const p of document.querySelectorAll('#belt .pl')){const c=p.dataset.e==6,px=FACE[p.dataset.e]*(c?(ph?190:226)/320:(ph?130:150)/200)*.78,[f,b]=p.children,base=c?(ph?37:44):ph?21:24,n=b.textContent.length;
+  let z=Math.max(base*.6,base-Math.max(0,n-7)*base/16);const w=tw(b.textContent,900,z);if(w>px)z=Math.max(base*.6,z*px/w);b.style.fontSize=z.toFixed(1)+'px';
+  const fz=c?(ph?13:15):ph?11:12,full=p.dataset.f;f.textContent=tw(full,800,fz)<=px?full:p.dataset.s}}
+function hero(){
+ const t=T[cur],l=last(cur),d=D(cur),r=reigns(cur),w=fem(),y0=r[0]?r[0].from.slice(0,4):null,y1=t[0]?t[0].from.slice(0,4):null;
+ $('eye').innerHTML=(w?'Women · ':'')+d[2]+' · '+lb(cur)+(y0?'<span> · the line since '+y0+'</span>':'');$('head').classList.toggle('vac',!!l.brk);
+ $('head').textContent=d[3]?'Awaiting the first':l.brk?'No one holds the line':l.name;
+ $('sub').textContent=d[3]?'no woman has ever been lineal champion here':l.brk?'the title is vacant':l.vac?`is the lineal ${d[2].toLowerCase()} champion`:w?'is the woman who beat the woman':'is the man who beat the man';
+ $('why').hidden=!l.brk;$('why').textContent=d[3]?'The line starts the day one woman holds all four major belts at this weight.':l.brk?l.cause:'';
+ $('bm').setAttribute('aria-pressed',!w);$('bw').setAttribute('aria-pressed',w);
+ $('pb2').textContent=d[2];
+ $('pl1').innerHTML=DIV.filter(x=>x[1]==d[1]).map(x=>{const q=last(x[0]);return `<button role="option" data-d="${x[0]}" aria-selected="${x[0]==cur}" class="${q.brk?'no':''}"><b>${x[2]}<small>${lb(x[0])}</small></b><em>${x[3]?'Never formed':q.brk?'Vacant':`<span class="fn2">${esc(q.name)}</span><span class="sn">${esc(split(q.name)[1])}</span>`}</em></button>`}).join('');
+ const pad=(no,tk)=>`<div class="it pad${no?' no':''}"><div class="bay"><div class="seg"></div></div><div class="tick${tk?' hot':''}">${tk||''}</div></div>`;
+ $('belt').innerHTML=d[3]?pad(0)+`<div class="it buckle" data-s><div class="bay"><div class="seg"><span class="wait">Awaiting<br>the first</span></div></div><div class="tick"></div></div><div class="it never"><div class="bay"><div class="torn end">The four belts have never met on one woman</div></div><div class="tick hot">Today</div></div>`
+ :pad(t[0].brk)+t.map((x,i)=>{const e=i==t.length-1,a=x.from.slice(0,4);
+  if(x.brk){const m=x.from.split('-')[1];return `<div class="it gap${e?' last':''}" data-s><div class="bay"><div class="torn${e?' end':''}${i?'':' start'}">${!i?`Never one<br>holder<br>${yrs(x)}`:e?`Vacant since<br>${m?MON[m-1].slice(0,3)+' ':''}${a}<small>Waiting for the two best to meet</small>`:'Vacant<br>'+yrs(x)}</div></div><div class="tick">${a}</div></div>`}
+  const n=split(x.name),c=!x.to,k=c?6:era(x),fn=x.name.slice(0,x.name.lastIndexOf(n[1])).trim();
+  return `<div class="it ${c?'now':'e'+k}" data-s><div class="bay"><div class="seg"><button data-n="${esc(x.name)}" aria-label="${esc(x.name)}, ${yrs(x)}"><svg aria-hidden="true"><use href="#p${k}"/></svg><span class="pl" data-e="${k}" data-f="${esc(fn)}" data-s="${esc(n[0])}"><span></span><b>${esc(n[1])}</b><i>${c?'Since '+a:yrs(x)}</i></span></button></div></div><div class="tick${c?' hot':''}">${a}</div></div>`}).join('')+pad(l.brk,'Today');
+ fit();
+ const b=t.slice(t.findIndex(x=>!x.brk)).filter(x=>x.brk).length,F=[],sh=x=>len(x).replace(/ years?/,m=>m==' year'?' yr':' yrs').replace(/ months?/,m=>m==' month'?' mo':' mos');
+ if(d[3])F.push(['Reigns','None'],['Status','Never formed']);
+ else{if(l.brk){const p=r[r.length-1];F.push(['Last champion',split(p.name)[1]],['Vacant for',sh(l)])}else F.push([l.vac?'Beat, for the vacant title':'Beat',l.beat],['Reign so far',sh(l)]);
+ F.push(['Reigns since '+y0,r.length],['Times it broke',b])}
+ $('facts').innerHTML=F.map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+ for(const i of ['first','prev','nxt','now'])$(i).hidden=!!d[3];
+ $('first').textContent='‹ Back to '+y1;const n=NOWD.getFullYear()-y1;
+ $('hint').textContent=d[3]?'The first plate goes here.':`Drag the belt through ${n} ${n==1?'year':'years'}. Tap any plate for the fight that won it.`;
+ go(d[3]?0:1e9,true);
+}
+function segs(){return [...$('belt').querySelectorAll('.it[data-s]')]}
+function stops(){const b=$('belt'),mx=b.scrollWidth-b.clientWidth;return [0,...segs().map(s=>Math.max(0,Math.min(mx,s.offsetLeft+s.offsetWidth/2-b.clientWidth/2))),mx]}
+function near(x){let k=0,z=1e9;const s=stops();s.forEach((v,i)=>{const q=Math.abs(v-x);if(q<=z){z=q;k=i}});return k}
+function go(i,jump){const s=stops();i=Math.max(0,Math.min(s.length-1,i));$('belt').scrollTo({left:s[i],behavior:jump?'instant':'auto'})}
+function step(n){const s=stops(),x=$('belt').scrollLeft;const i=n>0?s.findIndex(v=>v>x+6):s.findLastIndex(v=>v<x-6);if(i>=0)go(i)}
+function card(){
+ const g=D(cur)[1],L=DIV.filter(d=>d[1]==g);let h=0,v=0,n=0;
+ $('card').innerHTML=L.map(d=>{const l=last(d[0]),o=l.brk;d[3]?n++:o?v++:h++;return `<li><button data-d="${d[0]}" class="${o?'open':''}"${d[0]==cur?' aria-current="true"':''}><span>${d[2]}, ${lb(d[0])}</span><span></span><b>${d[3]?'Never formed':o?'Vacant':esc(l.name)}</b><em>${d[3]?'':(o?'since ':'since ')+l.from.slice(0,4)}</em></button></li>`}).join('');
+ $('cardh').textContent=g=='m'?'Who holds the men’s titles today':'Who holds the women’s titles today';
+ $('tally').textContent=`${h} champions, ${v} vacant${n?`, ${n} never formed`:''}`;
+}
+function line(){
+ const t=T[cur],d=D(cur),q=$('find').value.trim().toLowerCase(),c=$('cont').checked,mx=Math.max(1,...t.filter(x=>!x.brk).map(ms));
+ $('lh').textContent='The '+(fem()?'women’s ':'')+d[2].toLowerCase()+' line';
+ let a=t.map((x,i)=>[x,t[i+1]]);if(newest)a.reverse();
+ a=a.filter(([x])=>(!q||[x.name,x.beat,x.lost].join(' ').toLowerCase().includes(q))&&(!c||x.disp||x.contested));
+ const all=a.filter(([x])=>!x.brk).length;if(!full&&!q&&!c&&all>12){let k=0;a=a.slice(0,a.findIndex(([x])=>!x.brk&&++k==10)+1);$('more').hidden=false;$('more').textContent=`Show all ${all} reigns`}else $('more').hidden=true;
+ $('line').innerHTML=a.map(([x,n])=>x.brk?`<li class="gap"><span class="yr">${yrs(x)}</span><h3>${d[3]?'Never formed':x.to?'No champion for '+len(x):'Still vacant after '+len(x)}</h3><div><p class="say">${esc(x.cause)}</p>${x.restored&&x.to?`<p class="say"><b>How it resumed:</b> ${esc(x.restored)}</p>`:''}</div></li>`
+ :`<li><span class="yr">${yrs(x)}</span><div><button class="nm" data-n="${esc(x.name)}">${esc(x.name)}</button><div class="bar" style="width:${Math.max(.5,ms(x)/mx*100)}%"></div><span class="len">${len(x)}${x.r?', '+x.r:''}</span></div><div><p class="how">${esc(won(x))}. ${esc(lost(x,n))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}${x.disp?`<details${c?' open':''}><summary>Why it’s contested</summary><p class="say">${esc(x.disp)}</p></details>`:''}</div></li>`).join('')||'<li><p>No champion matches that. Clear the search to see the full line.</p></li>';
+}
+function disp(){
+ const n=D(cur)[2],L=DIS.filter(x=>x.div==n);$('disputes').hidden=!L.length;$('dis').innerHTML=L.map(x=>`<div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>`).join('');
+}
+function profile(n){
+ let h='';for(const d of DIV){const t=T[d[0]];t.forEach((x,i)=>{if(x.name!=n)return;
+  h+=`<h3>${d[2]}, ${yrs(x)}</h3><p>${esc(x.nat)}. Reigned ${len(x)}.</p><p class="how">${esc(won(x))}. ${esc(lost(x,t[i+1]))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}`;
+  if(d[0]==cur){let j=i,c=[];while(t[j+1]&&!t[j+1].brk)c.push(t[++j]);
+   if(c.length)h+=`<details><summary>${c.length} ${c.length==1?'title change':'title changes'} later</summary><ol>${c.map(y=>`<li>${esc(y.name)}, ${fmt(y.from)}</li>`).join('')}</ol><p class="say">${t[j+1]?'Then the line broke: '+esc(t[j+1].cause):'An unbroken line to today’s champion.'}</p></details>`}
+ })}
+ $('pn').textContent=n;$('pb').innerHTML=h;$('dlg').showModal();$('dlg').scrollTop=0;
+}
+let daily=null,mode='daily';
+const KEY='lineal-five',load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return mem}},save=o=>{mem=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}};let mem={};
+const etDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const back=(d,n)=>new Date(Date.parse(d)-n*864e5).toISOString().slice(0,10);
+const opt=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`;
+function card5(){if(!daily){$('d5t').textContent='Practise any time';return}const o=state(),n=o.m.reduce((a,b)=>a+b,0);$('mini').innerHTML=[0,1,2,3,4].map(i=>`<i class="${o.m[i]==1?'ok':o.m[i]==0?'ko':''}"></i>`).join('');$('d5t').textContent=o.done?`${n} out of 5 today. Streak: ${o.run}`:o.m.length?`${5-o.m.length} to go. Carry on`:'Five questions, one try. Play today’s'}
+function head(t,sp){$('qh').textContent=t}
+function pips(m,k){$('pips').innerHTML=m?[0,1,2,3,4].map(i=>`<i class="${m[i]==1?'ok':m[i]==0?'ko':i==k?'on':''}"></i>`).join(''):''}
+function state(){const o=load();if(o.day!=daily.date){o.day=daily.date;o.m=[];o.done=false;if(o.last!=back(daily.date,1)&&o.last!=daily.date)o.run=0}return o}
+function five(){
+ mode='daily';if(daily&&daily.date!=etDay())daily=ALL.find(x=>x.date==etDay())||null;
+ if(!daily){card5();return practice()}
+ const o=state();card5();head('The Daily Five',true);pips(o.m,-1);
+ if(o.done)return result(o);
+ $('ask').textContent=o.m.length?`You’re ${o.m.length} down, ${5-o.m.length} to go`:'Five questions. One try. New every day.';
+ $('msg').textContent=`Challenge ${daily.n}, ${fmt(daily.date)}. Everyone gets the same five.${o.run?` Your streak is ${o.run}.`:''}`;
+ $('opts').innerHTML=opt('start',o.m.length?'Carry on':'Play today’s five','go')+opt('prac','Practise instead');
+ $('start').onclick=()=>ask(o.m.length);$('prac').onclick=()=>practice(true);
+}
+function ask(i){
+ const o=state(),q=daily.qs[i];pips(o.m,i);$('ask').textContent=q.q;$('msg').textContent=`Question ${i+1} of 5`;
+ $('opts').innerHTML=q.o.map(y=>`<button data-a="${esc(y)}">${esc(y)}</button>`).join('');
+ if(i)$('quiz').scrollIntoView({block:'nearest'});
+ for(const b of $('opts').children)b.onclick=()=>{
+  const ok=b.dataset.a==q.a;o.m.push(ok?1:0);
+  if(o.m.length==5){o.done=true;o.run=(o.last==back(daily.date,1)?o.run||0:0)+1;o.last=daily.date;o.best=Math.max(o.best||0,o.run)}
+  save(o);card5();for(const y of $('opts').children){y.disabled=true;if(y.dataset.a==q.a)y.className='yes'}if(!ok)b.className='no';
+  pips(o.m,-1);$('msg').innerHTML=`<b>${ok?'Right.':'Not this time.'}</b> ${esc(q.s)}`;
+  $('opts').insertAdjacentHTML('beforeend',opt('cont5',i<4?'Next question':'See your score','go'));
+  $('cont5').onclick=()=>i<4?ask(i+1):result(o);$('cont5').focus({preventScroll:true});$('cont5').scrollIntoView({block:'nearest'})}
+}
+function result(o){
+ const n=o.m.reduce((a,b)=>a+b,0),txt=`Lineal Daily Five #${daily.n}: ${n}/5\n${o.m.map(x=>x?'🥊':'⬜').join('')}${o.run>1?`\nStreak: ${o.run} days`:''}`;
+ pips(o.m,-1);$('ask').textContent=`${n} out of 5. ${['On the canvas.','Saved by the bell.','You went the distance.','A solid contender.','Knocking on the title.','Undisputed.'][n]}`;
+ $('msg').textContent=`Streak: ${o.run} ${o.run==1?'day':'days'}. Best: ${o.best}. The next five arrive at midnight Eastern.`;
+ $('opts').innerHTML=`<pre id="shr">${esc(txt)}</pre>`+opt('copy','Copy your result','go')+opt('prac','Keep playing in practice');
+ $('prac').onclick=()=>practice(true);
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied. Paste it anywhere.'}catch{const g=getSelection(),a=document.createRange();a.selectNodeContents($('shr'));g.removeAllRanges();g.addRange(a);$('copy').textContent='Selected. Now copy it.'}};
+}
+function practice(){
+ mode='practice';head('Practice',false);pips();
+ let k=cur,c=reigns(k);if(c.length<8){k='hw';c=reigns(k)}
+ const t=T[k],p=t.map((x,i)=>[x,t[i+1]]).filter(([x,n])=>!x.brk&&n&&!n.brk),[x,n]=p[Math.random()*p.length|0],i=c.indexOf(n);
+ const o=[...new Set(c.filter((y,j)=>Math.abs(j-i)<9).map(y=>y.name))].filter(y=>y!=n.name&&y!=x.name).sort(()=>Math.random()-.5).slice(0,3).concat(n.name).sort(()=>Math.random()-.5);
+ $('ask').textContent=`Who beat ${x.name} for the ${D(k)[2].toLowerCase()} title in ${n.from.slice(0,4)}?`;$('msg').textContent=good?`${good} in a row.`:'Questions come from the weight class you’re viewing.';
+ $('opts').innerHTML=o.map(y=>`<button data-a="${esc(y)}">${esc(y)}</button>`).join('');
+ for(const b of $('opts').children)b.onclick=()=>{const ok=b.dataset.a==n.name;good=ok?good+1:0;
+  for(const y of $('opts').children){y.disabled=true;if(y.dataset.a==n.name)y.className='yes'}if(!ok)b.className='no';
+  $('msg').textContent=(ok?`Right. ${good} in a row. `:'Not this time. ')+`${n.name} won it${how(n.m)}, ${fmt(n.from)}.`;
+  $('opts').insertAdjacentHTML('beforeend',opt('nextq','Next question','go')+(daily?opt('tod','Back to today’s five'):''));
+  $('nextq').onclick=()=>practice();if(daily)$('tod').onclick=five;$('nextq').focus({preventScroll:true})};
+}
+function show(k,top){cur=k;$('find').value='';$('cont').checked=false;full=false;hero();card();line();disp();good=0;if(mode=='practice')practice();if(top)scrollTo({top:0})}
+function route(){const h=location.hash.slice(1);if(D(h)&&h!=cur)show(h,true)}
+const pick=k=>{history.replaceState(null,'','#'+k);show(k,true)};
+$('bm').onclick=()=>pick('hw');$('bw').onclick=()=>pick('whw');
+$('first').onclick=()=>go(0);$('now').onclick=()=>go(1e9);$('prev').onclick=()=>step(-1);$('nxt').onclick=()=>step(1);
+{const b=$('belt');let on=false,moved=false,x0=0,s0=0,v=0,lx=0,lt=0,tm=0;
+ b.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button)return;on=true;moved=false;x0=lx=e.clientX;lt=e.timeStamp;s0=b.scrollLeft;v=0});
+ b.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-x0;
+  if(!moved){if(Math.abs(dx)<6)return;moved=true;clearTimeout(tm);b.classList.add('drag','free');b.setPointerCapture(e.pointerId)}
+  b.scrollLeft=s0-dx;const dt=e.timeStamp-lt;if(dt>0){v=.6*v+.4*(e.clientX-lx)/dt;lx=e.clientX;lt=e.timeStamp}});
+ const end=e=>{if(!on)return;on=false;if(!moved)return;if(e.timeStamp-lt>90)v=0;b.classList.remove('drag');
+  go(near(b.scrollLeft-v*420));tm=setTimeout(()=>b.classList.remove('free'),900)};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('lostpointercapture',end);
+ b.addEventListener('dragstart',e=>e.preventDefault());
+ b.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+$('belt').onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();step(s)}};
+$('find').oninput=$('cont').onchange=line;$('ord').onclick=()=>{newest=!newest;$('ord').textContent=newest?'Show oldest first':'Show newest first';line()};
+$('more').onclick=()=>{const n=$('line').children.length;full=true;line();$('line').children[n]?.querySelector('.nm,h3')?.focus?.({preventScroll:true})};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+document.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),d=e.target.closest('[data-d]');if(n)profile(n.dataset.n);if(d)pick(d.dataset.d)});
+addEventListener('hashchange',route);
+const MK='lineal-mode',mode5=m=>{document.documentElement.toggleAttribute('data-mode',m=='light');if(m=='light')document.documentElement.dataset.mode='light';const t=m=='light'?'dark':'light';$('mode').setAttribute('aria-label','Switch to '+t+' mode');$('mode2').textContent=t[0].toUpperCase()+t.slice(1)+' mode'};
+let md='dark';try{md=localStorage.getItem(MK)||'dark'}catch{}mode5(md);
+$('mode').onclick=$('mode2').onclick=()=>{md=md=='light'?'dark':'light';mode5(md);try{localStorage.setItem(MK,md)}catch{}};
+const pop=(o,f)=>{$('pl1').hidden=!o;$('pb1').setAttribute('aria-expanded',o);if(o){const s=$('pl1').querySelector('[aria-selected=true]');$('pl1').scrollTop=s.offsetTop-$('pl1').clientHeight/2+23;s.focus({preventScroll:true})}else if(f)$('pb1').focus({preventScroll:true})};
+$('pb1').onclick=()=>pop($('pl1').hidden);
+$('pb1').onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();pop(true)}};
+$('pl1').onkeydown=e=>{const L=[...$('pl1').children],i=L.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:L.length-1}[e.key];if(n!=null){e.preventDefault();(L[n]||L[i]).focus()}if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const r=[...L.slice(i+1),...L.slice(0,i+1)].find(x=>x.textContent.toLowerCase().startsWith(e.key.toLowerCase()));r&&r.focus()}if(e.key=='Escape'){e.stopPropagation();pop(false,true)}};
+$('pl1').addEventListener('click',e=>{if(e.target.closest('[data-d]'))setTimeout(()=>pop(false,true))});
+$('pk').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('pk').contains(e.relatedTarget))pop(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#pk'))pop(false)});
+const menu=o=>{$('nav').classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=e=>{e.stopPropagation();menu(!$('nav').classList.contains('on'))};
+document.addEventListener('click',e=>{if(!e.target.closest('#nav button'))menu(false)});document.addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw||!T[cur])return;rw=innerWidth;fit();go(1e9,true)});
+document.fonts&&document.fonts.ready.then(()=>T[cur]&&fit());document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>T[cur]&&fit());
+const coming=o=>{$('chk').textContent=fmt(o.checked);const t0=new Date(NOWD.getFullYear(),NOWD.getMonth(),NOWD.getDate()),f=o.fights.filter(x=>pd(x.date)>=t0).sort((a,b)=>a.date<b.date?-1:1)[0];$('nextfight').hidden=!f;if(!f)return;const n=Math.round((pd(f.date)-t0)/864e5);$('dn').textContent=n||'Tonight';$('dl').textContent=n?n==1?'day away':'days away':'';$('nf').innerHTML='<h2>'+esc(f.title)+'</h2>'+f.text.map((t,i)=>'<p>'+(i?'':'<b>'+pd(f.date).toLocaleDateString('en-CA',{weekday:'long'})+' '+fmt(f.date)+', '+esc(f.venue)+'.</b> ')+esc(t)+'</p>').join('')};
+fetch('next.json').then(r=>r.json()).then(coming).catch(()=>{});
+Promise.all(['lineage.json','disputes.json','daily.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b,c])=>{ALL=c;daily=c.find(x=>x.date==etDay())||null;for(const x of a)(T[x.d]=T[x.d]||[]).push(x);DIS=b;const h=location.hash.slice(1);show(D(h)?h:'hw');five()}).catch(e=>{console.error(e);$('belt').innerHTML='<p>The records did not load. Please refresh the page.</p>'});
+}
+</script>
+
+</body>
+</html>
