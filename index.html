@@ -336,7 +336,7 @@ function fit(){const ph=innerWidth<=620;for(const p of document.querySelectorAll
   const fz=c?(ph?13:15):ph?11:12,full=p.dataset.f;f.textContent=tw(full,800,fz)<=px?full:p.dataset.s}}
 function hero(){
  const t=T[cur],l=last(cur),d=D(cur),r=reigns(cur),w=fem(),y0=r[0]?r[0].from.slice(0,4):null,y1=t[0]?t[0].from.slice(0,4):null;
- $('say').textContent=w?'The woman who beat the Woman!':'The man who beat the Man.';$('eye').innerHTML=(w?'Women · ':'')+d[2]+' · '+lb(cur)+(y0?'<span> · the line since '+y0+'</span>':'');$('head').classList.toggle('vac',!!l.brk);
+ $('say').textContent=w?'The woman who beat the Woman.':'The man who beat the Man.';$('eye').innerHTML=(w?'Women · ':'')+d[2]+' · '+lb(cur)+(y0?'<span> · the line since '+y0+'</span>':'');$('head').classList.toggle('vac',!!l.brk);
  $('head').textContent=d[3]?'Awaiting the first':l.brk?'No one holds the line':l.name;
  $('sub').textContent=d[3]?'no woman has ever been lineal champion here':l.brk?'the title is vacant':l.vac?`is the lineal ${d[2].toLowerCase()} champion`:w?'is the woman who beat the woman':'is the man who beat the man';
  $('why').hidden=!l.brk;$('why').textContent=d[3]?'The line starts the day one woman holds all four major belts at this weight.':l.brk?l.cause:'';
