@@ -30,7 +30,7 @@ Canadian spelling, capital B in Boxing, short plain sentences. No private health
 
 ## To do
 1. Tidy the code (above).
-2. Compare all written notes (about 870 passages) with the main sources and reword anything too close. Only eight have been spot-checked. Needed before sponsorship or licensing.
+2. Wording: all written notes were compared with Wikipedia's pages for every champion and opponent on 15 December 2026, and every run of seven or more shared words was reworded. BoxRec and magazine articles have not been compared. New notes must be in our own words.
 3. If the Daily Five ever carries a prize or sponsor, move the answers off the page; they are readable in `daily.json` today.
 4. Independent check of fight results: about 190 of 617 men's reigns have been compared with BoxRec.
 

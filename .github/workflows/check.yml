@@ -8,5 +8,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: node tools/check.js .
       - run: node tools/daily.js . check
-      - run: node tools/pages.js . check
       - run: node -e "const o=JSON.parse(require('fs').readFileSync('next.json'));if(!/^\d{4}-\d\d-\d\d$/.test(o.checked)||!Array.isArray(o.fights))process.exit(1)"

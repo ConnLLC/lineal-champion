@@ -15,4 +15,6 @@ if(!day.test(N.checked)||!Array.isArray(N.fights))no('next.json needs checked an
 else for(const f of N.fights){const z=L.filter(r=>r.d==f.d).pop();
 if(!day.test(f.date)||!f.venue||!f.red||!f.blue||!f.note||!z)no('next.json fight is incomplete',f.red,f.blue);
 else if(f.date>=N.checked&&(f.vacant?!z.brk:z.name!=f.red))no('next.json: wrong champion',f.d,f.red)}
+// the weight class pages are written from the records, so they must be rebuilt whenever the records change
+try{require('child_process').execFileSync('node',[require('path').join(__dirname,'pages.js'),process.argv[2]||'.','check'],{stdio:'pipe'})}catch{no('weight class pages are out of date: run `node tools/pages.js .` and commit what it writes')}
 console.log(L.filter(r=>!r.brk).length+' reigns, '+L.filter(r=>r.brk).length+' breaks, problems: '+bad);process.exitCode=bad?1:0;
