@@ -22,8 +22,12 @@ for(const d of DIV){const t=L.filter(r=>r.d==d[0]),R=t.filter(r=>!r.brk),now=t[t
  s=one(s,/<meta property="og:url" content="[^"]*">/,`<meta property="og:url" content="${u}">`);
  s=one(s,/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${esc(`The lineal ${cls} champions`)}">`);
  s=one(s,/<meta property="og:description" content="[^"]*">/,`<meta property="og:description" content="${esc(desc)}">`);
- s=one(s,/<meta property="og:image" content="[^"]*">/,`<meta property="og:image" content="${SITE}share/${slug(d).slice(0,-1).replace('/','-')}.jpg">`);
- s=one(s,/<meta property="og:image:alt" content="[^"]*">/,`<meta property="og:image:alt" content="${esc(`Lineal Champion: ${cls}`)}">`);
+ const img=`${SITE}share/${slug(d).slice(0,-1).replace('/','-')}.jpg`,alt=esc(`Lineal Champion: ${cls}`);
+ s=one(s,/<meta property="og:image" content="[^"]*">/,`<meta property="og:image" content="${img}">`);
+ s=one(s,/<meta property="og:image:type" content="[^"]*">/,`<meta property="og:image:type" content="image/jpeg">`);
+ s=one(s,/<meta property="og:image:alt" content="[^"]*">/,`<meta property="og:image:alt" content="${alt}">`);
+ s=one(s,/<meta name="twitter:image" content="[^"]*">/,`<meta name="twitter:image" content="${img}">`);
+ s=one(s,/<meta name="twitter:image:alt" content="[^"]*">/,`<meta name="twitter:image:alt" content="${alt}">`);
  // what people see before the script runs, and what search engines read
  s=one(s,/<span id="say">[^<]*</,`<span id="say">${w?'The Woman who beat the Woman.':'The Man who beat the Man.'}<`);
  s=one(s,/<b id="pb2">[^<]*</,`<b id="pb2">${d[2]}<`);

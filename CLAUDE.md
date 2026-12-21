@@ -12,7 +12,7 @@ The site grew through many quick design rounds. The CSS and JS now have their ow
 - The draggable belt, one plate style per era, torn gaps for vacancies. Plates and gaps both open a pop-up.
 - One weight class picker. Above it: "The Man who beat the Man." (Men) or "The Woman who beat the Woman." (Women), then "Pick your weight class:"; Men and Women side by side. The picker and its line are centred in the header gap, or on the page when the picker has its own row. The chosen class is centred in the picker box (the open list stays left-aligned). The picker is only slightly wider than the longest class name (Junior Featherweight) and the menu opens above it.
 - Next title fights: a gold fight poster with rays behind the plate. Weight class on top, then a belt strap edge to edge with the countdown inside the plate (the owner likes this part; do not change it), then date, venue and stakes, all centred. One slide per fight. Arrows and the "1 of 2" counter show only when there is more than one; a single fight has no carousel.
-- Share images: the lettering, a belt strap with the weight class, and the champion's plate with the year the line began. Tab icon: the plate, simplified.
+- Share images, weight class pages: the lettering, a belt strap with the weight class, and the champion's plate with the year the line began. Home page: `share/og-card.png`, the owner's approved card from Design (lettering, gold rule, tagline, laurels, double border; no web address, since X adds its own). Replace it only with a new file from Design, under a new file name so X drops its stored copy. Tab icon: the plate, simplified.
 - No fighter photos or likenesses.
 - New features should look like part of the design, not bolted on.
 
