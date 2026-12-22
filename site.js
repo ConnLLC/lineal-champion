@@ -72,7 +72,7 @@ function line(){
  a=a.filter(([x])=>(!q||fold([x.name,x.beat,x.lost].join(' ')).includes(q))&&(!c||x.disp||x.contested));
  const all=a.filter(([x])=>!x.brk).length;if(!full&&!q&&!c&&all>12){let k=0;a=a.slice(0,a.findIndex(([x])=>!x.brk&&++k==10)+1);$('more').hidden=false;$('more').textContent=`Show all ${all} reigns`}else $('more').hidden=true;
  $('line').innerHTML=a.map(([x,n])=>x.brk?`<li class="gap"><span class="yr">${yrs(x)}</span><h3>${d[3]?'Never formed':x.to?'No champion for '+len(x):'Still vacant after '+len(x)}</h3><div><p class="say">${esc(x.cause)}</p>${x.restored&&x.to?`<p class="say"><b>How it resumed:</b> ${esc(x.restored)}</p>`:''}</div></li>`
- :`<li><span class="yr">${yrs(x)}</span><div><button class="nm" data-n="${esc(x.name)}">${esc(x.name)}</button><div class="bar" style="width:${Math.max(.5,ms(x)/mx*100)}%"></div><span class="len">${len(x)}${x.r?', '+x.r:''}</span></div><div><p class="how">${esc(won(x))}. ${esc(lost(x,n))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}${x.disp?`<details${c?' open':''}><summary>Why it’s contested</summary><p class="say">${esc(x.disp)}</p></details>`:''}</div></li>`).join('')||'<li><p>No match in this weight class. Clear the search to see the full line, or use “Find a fighter” at the top to search them all.</p></li>';
+ :`<li><span class="yr">${yrs(x)}</span><div><button class="nm" data-n="${esc(x.name)}">${esc(x.name)}</button><div class="bar" style="width:${Math.max(.5,ms(x)/mx*100)}%"></div><span class="len">${len(x)}${x.r?', '+x.r:''}</span></div><div><p class="how">${esc(won(x))}. ${esc(lost(x,n))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}${x.disp?`<details${c?' open':''}><summary>Why it’s contested</summary><p class="say">${esc(x.disp)}</p></details>`:''}</div></li>`).join('')||'<li><p>No match in this weight class. Clear the search to see the full line, or use the magnifying glass at the top to search every class.</p></li>';
 }
 function disp(){
  const n=D(cur)[2],L=DIS.filter(x=>x.div==n);$('disputes').hidden=!L.length;$('dis').innerHTML=L.map(x=>`<div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>`).join('');
@@ -209,10 +209,15 @@ addEventListener('hashchange',()=>{if(D(location.hash.slice(1)))route()});addEve
  box.oninput=look;box.onfocus=()=>{if(box.value.trim())look()};
  box.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(panel.hidden)look();mark(e.key=='ArrowDown'?at+1:at<0?-1:at-1)}
   else if(e.key=='Enter'){e.preventDefault();if(panel.hidden)look();list.children[Math.max(at,0)]?.click()}
-  else if(e.key=='Escape'){e.preventDefault();if(panel.hidden)box.value='';open(false)}};
- list.onclick=()=>{open(false);box.value='';box.blur()};
+  else if(e.key=='Escape'){e.preventDefault();if(panel.hidden){box.blur();$('fb').focus()}else open(false)}};
+ list.onclick=()=>box.blur();
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ff'))open(false)});
- box.addEventListener('blur',()=>setTimeout(()=>{if(!panel.contains(document.activeElement))open(false)},200))}
+ // the search sits inside the picker box: the magnifier turns the box into a search field, and leaving it turns it back
+ const wrap=box.parentNode,swap=o=>{wrap.classList.toggle('on',o);box.hidden=!o;if(!o){box.value='';open(false)}};
+ $('fb').onpointerdown=e=>{if(!box.hidden)e.preventDefault()};
+ $('fb').onclick=()=>{if(!box.hidden)return box.focus();pop(false);swap(true);box.focus()};
+ panel.onmousedown=e=>e.preventDefault();
+ box.addEventListener('blur',()=>swap(false))}
 const MK='lineal-mode',mode5=m=>{document.documentElement.toggleAttribute('data-mode',m=='light');if(m=='light')document.documentElement.dataset.mode='light';const t=m=='light'?'dark':'light';$('mode').setAttribute('aria-label','Switch to '+t+' mode');$('mode2').textContent=t[0].toUpperCase()+t.slice(1)+' mode'};
 let md='dark';try{md=localStorage.getItem(MK)||'dark'}catch{}mode5(md);
 $('mode').onclick=$('mode2').onclick=()=>{md=md=='light'?'dark':'light';mode5(md);try{localStorage.setItem(MK,md)}catch{}};
