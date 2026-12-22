@@ -48,6 +48,7 @@ h2{font:900 clamp(40px,5.6vw,64px)/.92 var(--cond);text-transform:uppercase;text
 #pl1 button:hover,#pl1 button:focus-visible{background:var(--line)}
 #pl1 [aria-selected=true],#pl1 [aria-selected=true]:hover{background:#e2b22c;color:#0e0b09}#pl1 [aria-selected=true] :is(small,em){color:#0e0b09}
 /* fighter search, every weight class */
+.pk>#pl0{width:max-content;margin-left:50%;transform:translateX(-50%)}
 .ff{position:absolute;left:0;bottom:0;width:44px;height:48px}.ff.on{width:100%}
 #fb{position:absolute;left:0;top:0;z-index:1;width:44px;height:48px;padding:0;border:0;border-radius:12px;background:none;color:var(--text);display:grid;align-items:center;justify-items:start;padding-left:10px}#fb:hover{color:var(--hi)}
 #fb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
@@ -221,6 +222,8 @@ dialog::backdrop{background:#0a0705d9}
 .d5{width:100%;margin-left:0;order:4}#pl1 .sn{display:inline}#pl1 .fn2{display:none}#pl1 b{white-space:nowrap}}
 @media(max-width:820px){.next{padding-bottom:23px}.nc{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}.nc .rd{position:static}}@media(min-width:821px){#nof{display:block;margin-top:18px;line-height:1}}
 @media(max-width:480px){.next{--ray:35%;--p:130px;--s:.74}}
+@media(min-width:751px) and (max-width:819px){.pk>#pl0{font-size:13px}}
+@media(max-width:380px){.pk>#pl0{font-size:min(15px,4vw)}}
 @media(max-width:350px){.next{--p:112px;--s:.84}.bi h4{font-size:30px}.bout>h3.long{font-size:25px}.cor b{font-size:25px}.cor.long b{font-size:20px}.top{gap:8px}.top .full img{height:53px}}
 @media(pointer:coarse){.belt{scroll-snap-type:x proximity}}
 @media(prefers-reduced-motion:no-preference){.belt{scroll-behavior:smooth}.seg svg{transition:transform .15s}}

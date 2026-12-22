@@ -216,6 +216,9 @@ addEventListener('hashchange',()=>{if(D(location.hash.slice(1)))route()});addEve
  const wrap=box.parentNode,swap=o=>{wrap.classList.toggle('on',o);box.hidden=!o;if(!o){box.value='';open(false)}};
  $('fb').onpointerdown=e=>{if(!box.hidden)e.preventDefault()};
  $('fb').onclick=()=>{if(!box.hidden)return box.focus();pop(false);swap(true);box.focus()};
+ // typing a letter on the picker, its open list, or the top of the page with nothing selected starts the search
+ document.addEventListener('keydown',e=>{const a=document.activeElement,free=a==document.body&&scrollY<200;
+  if(box.hidden&&!$('dlg').open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&/^\p{L}$/u.test(e.key)&&(free||a==$('pb1')||$('pl1').contains(a))){pop(false);swap(true);box.focus()}});
  panel.onmousedown=e=>e.preventDefault();
  box.addEventListener('blur',()=>swap(false))}
 const MK='lineal-mode',mode5=m=>{document.documentElement.toggleAttribute('data-mode',m=='light');if(m=='light')document.documentElement.dataset.mode='light';const t=m=='light'?'dark':'light';$('mode').setAttribute('aria-label','Switch to '+t+' mode');$('mode2').textContent=t[0].toUpperCase()+t.slice(1)+' mode'};
