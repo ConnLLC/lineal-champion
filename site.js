@@ -18,6 +18,10 @@ const won=r=>(r.vac?(r.beat?'Beat '+r.beat+' for the vacant title':'Recognised a
 const lost=(r,n)=>!r.to?'Still champion.':r.end=='lost'?'Lost it to '+(n&&!n.brk?n.name:r.lost)+how(r.lm)+', '+fmt(r.to)+'.':({retired:'Retired as champion',vacated:'Gave up the title',stripped:'Stripped of the title',died:'Died as champion'})[r.end]+', '+fmt(r.to)+'.';
 const split=n=>{n=n.replace(/ "[^"]*"/,'').replace(/^(\S+ )"[^"]*" /,'$1');const p=n.split(' ');let j=p.length-1;if(/^(Jr\.?|II|III)$/.test(p[j]))j--;if(j>1&&/^(De|La|Dos|Los|Van|Von|Da)$/i.test(p[j-1]))j--;if(j>1&&/^(De)$/i.test(p[j-1]))j--;return [p.slice(0,j).join(' '),p.slice(j).join(' ')]};
 
+// names as people type them: no accents, punctuation or capitals. nameKey also drops the nickname, so both spellings of one fighter meet.
+const fold=s=>String(s??'').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f'’."“”]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const nameKey=n=>fold(n.replace(/"[^"]*"/g,''));
+
 const FACE=[0,136,114,112,118,140,184],era=x=>{const y=+x.from.slice(0,4);return y<1920?1:y<1960?2:y<1990?3:y<2015?4:5};
 const short=d=>d[2].replace(/ /g,' ').replace(/(\w)weight$/,'$1').replace(/^Minimum$/,'Minimum');
 const cx=document.createElement('canvas').getContext('2d'),tw=(t,w,z)=>{cx.font=`${w} ${z}px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif`;return cx.measureText(t.toUpperCase()).width};
@@ -62,24 +66,50 @@ function card(){
  $('tally').textContent=`${h} champions, ${v} vacant${n?`, ${n} never formed`:''}`;
 }
 function line(){
- const t=T[cur],d=D(cur),q=$('find').value.trim().toLowerCase(),c=$('cont').checked,mx=Math.max(1,...t.filter(x=>!x.brk).map(ms));
+ const t=T[cur],d=D(cur),q=fold($('find').value),c=$('cont').checked,mx=Math.max(1,...t.filter(x=>!x.brk).map(ms));
  $('lh').textContent='The '+(fem()?'women’s ':'')+d[2].toLowerCase()+' line';
  let a=t.map((x,i)=>[x,t[i+1]]);if(newest)a.reverse();
- a=a.filter(([x])=>(!q||[x.name,x.beat,x.lost].join(' ').toLowerCase().includes(q))&&(!c||x.disp||x.contested));
+ a=a.filter(([x])=>(!q||fold([x.name,x.beat,x.lost].join(' ')).includes(q))&&(!c||x.disp||x.contested));
  const all=a.filter(([x])=>!x.brk).length;if(!full&&!q&&!c&&all>12){let k=0;a=a.slice(0,a.findIndex(([x])=>!x.brk&&++k==10)+1);$('more').hidden=false;$('more').textContent=`Show all ${all} reigns`}else $('more').hidden=true;
  $('line').innerHTML=a.map(([x,n])=>x.brk?`<li class="gap"><span class="yr">${yrs(x)}</span><h3>${d[3]?'Never formed':x.to?'No champion for '+len(x):'Still vacant after '+len(x)}</h3><div><p class="say">${esc(x.cause)}</p>${x.restored&&x.to?`<p class="say"><b>How it resumed:</b> ${esc(x.restored)}</p>`:''}</div></li>`
- :`<li><span class="yr">${yrs(x)}</span><div><button class="nm" data-n="${esc(x.name)}">${esc(x.name)}</button><div class="bar" style="width:${Math.max(.5,ms(x)/mx*100)}%"></div><span class="len">${len(x)}${x.r?', '+x.r:''}</span></div><div><p class="how">${esc(won(x))}. ${esc(lost(x,n))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}${x.disp?`<details${c?' open':''}><summary>Why it’s contested</summary><p class="say">${esc(x.disp)}</p></details>`:''}</div></li>`).join('')||'<li><p>No champion matches that. Clear the search to see the full line.</p></li>';
+ :`<li><span class="yr">${yrs(x)}</span><div><button class="nm" data-n="${esc(x.name)}">${esc(x.name)}</button><div class="bar" style="width:${Math.max(.5,ms(x)/mx*100)}%"></div><span class="len">${len(x)}${x.r?', '+x.r:''}</span></div><div><p class="how">${esc(won(x))}. ${esc(lost(x,n))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}${x.disp?`<details${c?' open':''}><summary>Why it’s contested</summary><p class="say">${esc(x.disp)}</p></details>`:''}</div></li>`).join('')||'<li><p>No match in this weight class. Clear the search to see the full line, or use “Find a fighter” at the top to search them all.</p></li>';
 }
 function disp(){
  const n=D(cur)[2],L=DIS.filter(x=>x.div==n);$('disputes').hidden=!L.length;$('dis').innerHTML=L.map(x=>`<div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></div>`).join('');
 }
 function profile(n){
- let h='';for(const d of DIV){const t=T[d[0]];t.forEach((x,i)=>{if(x.name!=n)return;
+ const key=nameKey(n),f=fighters().find(y=>y.key==key);if(f&&!f.reigns.length)return contender(f);
+ let h=f&&f.reigns.length>1?`<p class="how"><b>${tally(f)}.</b></p>`:'';for(const d of DIV){const t=T[d[0]];t.forEach((x,i)=>{if(x.brk||nameKey(x.name)!=key)return;
   h+=`<h3>${d[2]}, ${yrs(x)}</h3><p>${esc(x.nat)}. Reigned ${len(x)}.</p><p class="how">${esc(won(x))}. ${esc(lost(x,t[i+1]))}</p>${x.note?`<p class="say">${esc(x.note)}</p>`:''}`;
   if(d[0]==cur){let j=i,c=[];while(t[j+1]&&!t[j+1].brk)c.push(t[++j]);
    if(c.length)h+=`<details><summary>${c.length} ${c.length==1?'title change':'title changes'} later</summary><ol>${c.map(y=>`<li>${esc(y.name)}, ${fmt(y.from)}</li>`).join('')}</ol><p class="say">${t[j+1]?'Then the line broke: '+esc(t[j+1].cause):'An unbroken line to today’s champion.'}</p></details>`}
  })}
  $('pn').textContent=n;$('pb').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+// every fighter in the record, across all weight classes: champions, and those beaten for a vacant or first title
+let roster=null;
+function fighters(){
+ if(roster||!DIV.every(d=>T[d[0]]))return roster||[];
+ const by=new Map(),alias=new Map(),add=n=>{const key=nameKey(n);if(!by.has(key))by.set(key,{key,name:n,terms:new Set(),reigns:[],bouts:[]});const f=by.get(key);f.terms.add(fold(n)).add(key);return f};
+ for(const d of DIV)for(const x of T[d[0]])if(!x.brk)add(x.name).reigns.push([d,x]);
+ // the record sometimes gives a champion another name in the fight that won or lost his title (Cassius Clay, Muhammad Ali)
+ const also=(n,champ)=>{const k=nameKey(n);if(!by.has(k)){by.get(nameKey(champ)).terms.add(k);alias.set(k,champ)}};
+ for(const d of DIV)T[d[0]].forEach((x,i,t)=>{if(x.brk)return;const p=t[i-1],n=t[i+1];if(x.end=='lost'&&x.lost&&n&&!n.brk)also(x.lost,n.name);if(x.beat&&!x.vac&&p&&!p.brk)also(x.beat,p.name)});
+ for(const d of DIV)for(const x of T[d[0]])if(!x.brk&&x.beat){const k=nameKey(x.beat);if(!alias.has(k)&&!by.get(k)?.reigns.length)add(x.beat).bouts.push([d,x])}
+ return roster=[...by.values()];
+}
+const many=(n,one,more)=>n+' '+(n==1?one:more),divName=d=>(d[1]=='w'?'women’s ':'')+d[2].toLowerCase();
+const tally=f=>{const c=new Set(f.reigns.map(r=>r[0][0])).size;return many(f.reigns.length,'lineal reign','lineal reigns')+' in '+many(c,'weight class','weight classes')};
+const about=f=>f.reigns.length?(f.reigns[0][0][1]=='w'?'Women’s ':'')+[...new Set([...f.reigns].sort((a,b)=>a[1].from<b[1].from?-1:1).map(r=>r[0][2]))].join(', ').replace(/, ([^,]*)$/,' and $1')+' champion':'Never lineal champion. Fought for the title';
+function contender(f){
+ $('pn').textContent=f.name;
+ $('pb').innerHTML='<p class="how"><b>Never lineal champion.</b></p>'+f.bouts.map(([d,x])=>`<h3>${d[2]}, ${x.from.slice(0,4)}</h3><p class="how">Lost to ${esc(x.name)}${how(x.m)}${x.v?', '+esc(x.v):''}, ${fmt(x.from)}. ${x.vac?`The ${divName(d)} title was vacant.`:'That fight began the line.'}</p><button class="go1" data-n="${esc(x.name)}">See ${esc(x.name)}’s record</button>`).join('');
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+function findFighters(text){
+ const q=fold(text),w=q.split(' '),tight=q.replace(/ /g,'');if(!q)return [];
+ const score=f=>{let best=0;for(const t of f.terms){const p=t.split(' ');if(t==q)best=9;else if(w.every(a=>p.some(b=>b.startsWith(a))))best=Math.max(best,p.includes(w[w.length-1])?5:4);else if(tight.length>3&&t.replace(/ /g,'').includes(tight))best=Math.max(best,1)}return best&&best+(f.reigns.length?3:0)+Math.min(f.reigns.length,9)/10};
+ return fighters().map(f=>[score(f),f]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||(a[1].key<b[1].key?-1:1)).map(x=>x[1]);
 }
 // what happened in a vacancy
 function vacancy(i){
@@ -169,6 +199,20 @@ $('more').onclick=()=>{const n=$('line').children.length;full=true;line();$('lin
 $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 document.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),d=e.target.closest('[data-d]');const g=e.target.closest('[data-g]');if(g)vacancy(+g.dataset.g);if(n)profile(n.dataset.n);if(d&&!(d.href&&(e.ctrlKey||e.metaKey||e.shiftKey||e.button))){e.preventDefault();pick(d.dataset.d)}});
 addEventListener('hashchange',()=>{if(D(location.hash.slice(1)))route()});addEventListener('popstate',()=>{if(!location.hash||D(location.hash.slice(1)))route()});
+{const box=$('ff'),panel=$('fl'),list=$('fo'),MAX=12;let at=-1;
+ const open=o=>{panel.hidden=!o;box.setAttribute('aria-expanded',o);if(!o){at=-1;box.removeAttribute('aria-activedescendant')}};
+ const mark=i=>{const L=[...list.children];if(!L.length)return;at=(i+L.length)%L.length;L.forEach((b,k)=>b.setAttribute('aria-selected',k==at));L[at].scrollIntoView({block:'nearest'});box.setAttribute('aria-activedescendant',L[at].id)};
+ const look=()=>{if(!box.value.trim())return open(false);const F=findFighters(box.value);at=-1;box.removeAttribute('aria-activedescendant');
+  list.innerHTML=F.slice(0,MAX).map((f,i)=>`<button type="button" role="option" tabindex="-1" aria-selected="false" id="fo${i}" data-n="${esc(f.name)}"><b>${esc(f.name)}</b><small>${about(f)}</small></button>`).join('');
+  $('fm').textContent=!roster?'The records are still loading.':!F.length?'No lineal champion by that name. Check the spelling, or try the surname alone.':F.length>MAX?`Showing ${MAX} of ${F.length}. Keep typing to narrow it down.`:'';
+  open(true);panel.scrollTop=0};
+ box.oninput=look;box.onfocus=()=>{if(box.value.trim())look()};
+ box.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(panel.hidden)look();mark(e.key=='ArrowDown'?at+1:at<0?-1:at-1)}
+  else if(e.key=='Enter'){e.preventDefault();if(panel.hidden)look();list.children[Math.max(at,0)]?.click()}
+  else if(e.key=='Escape'){e.preventDefault();if(panel.hidden)box.value='';open(false)}};
+ list.onclick=()=>{open(false);box.value='';box.blur()};
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ff'))open(false)});
+ box.addEventListener('blur',()=>setTimeout(()=>{if(!panel.contains(document.activeElement))open(false)},200))}
 const MK='lineal-mode',mode5=m=>{document.documentElement.toggleAttribute('data-mode',m=='light');if(m=='light')document.documentElement.dataset.mode='light';const t=m=='light'?'dark':'light';$('mode').setAttribute('aria-label','Switch to '+t+' mode');$('mode2').textContent=t[0].toUpperCase()+t.slice(1)+' mode'};
 let md='dark';try{md=localStorage.getItem(MK)||'dark'}catch{}mode5(md);
 $('mode').onclick=$('mode2').onclick=()=>{md=md=='light'?'dark':'light';mode5(md);try{localStorage.setItem(MK,md)}catch{}};
